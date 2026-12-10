@@ -52,7 +52,12 @@ def fast_kernels_status(model_type):
     import importlib.util
     if model_type == "rwkv":
         import transformers.models.rwkv.modeling_rwkv as rwkv
-        return rwkv.rwkv_cuda_kernel is not None, {"rwkv_cuda_kernel": rwkv.rwkv_cuda_kernel is not None}
+        kernel = rwkv.rwkv_cuda_kernel
+        return kernel is not None, {
+            "rwkv_cuda_kernel": kernel is not None,
+            "compiled_max_seq_length": getattr(kernel, "compiled_max_seq_length", 1024) if kernel else None,
+            "source_revision": getattr(kernel, "source_revision", None),
+        }
     found = {p: importlib.util.find_spec(p) is not None for p in KERNEL_PACKAGES.get(model_type, [])}
     return all(found.values()), found
 SUBSET_SEED = 1234  # fixed so that hyperparameter search subsets are the same for every architecture
@@ -87,12 +92,27 @@ def file_sha256(path):
 
 
 def encode(record, tokenizer, template, max_len, add_bos=False):
+    if max_len < 2:
+        raise ValueError("max_len must be at least 2 for causal language modeling")
     prompt = template.format(instruction=record["Instruction"].strip())
     p_ids = ([tokenizer.bos_token_id] if add_bos else []) + tokenizer(prompt, add_special_tokens=False)["input_ids"]
     r_ids = tokenizer(record["Response"].strip() + "\n", add_special_tokens=False)["input_ids"] + [tokenizer.eos_token_id]
     ids = p_ids + r_ids
     labels = [-100] * len(p_ids) + r_ids
     return {"input_ids": ids[:max_len], "labels": labels[:max_len], "truncated": len(ids) > max_len}
+
+
+def prepare_examples(records, tokenizer, template, max_len, add_bos):
+    """Exclude records whose response disappears after truncation and causal shift."""
+    examples, lengths, dropped = [], [], []
+    for index, record in enumerate(records):
+        example = encode(record, tokenizer, template, max_len, add_bos)
+        if not any(label != -100 for label in example["labels"][1:]):
+            dropped.append(record.get("id", index))
+            continue
+        examples.append(example)
+        lengths.append(len(record["Instruction"]) + len(record["Response"]))
+    return examples, lengths, dropped
 
 
 def make_batches(char_lengths, batch_size, seed, epoch, group=50):
@@ -242,7 +262,7 @@ def main():
     amp_dtype = torch.bfloat16 if device.type == "cuda" and cfg.get("bf16", True) else None
 
     from peft import LoraConfig, get_peft_model, get_peft_model_state_dict, set_peft_model_state_dict
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg.get("revision"))
     if tokenizer.eos_token_id is None:
@@ -257,14 +277,27 @@ def main():
     val_records = load_jsonl(cfg["val_file"])
     template, max_len = cfg["prompt_template"], cfg["max_len"]
     add_bos = cfg.get("add_bos", False)
-    train = [encode(r, tokenizer, template, max_len, add_bos) for r in train_records]
-    val = [encode(r, tokenizer, template, max_len, add_bos) for r in val_records]
-    char_lengths = [len(r["Instruction"]) + len(r["Response"]) for r in train_records]
+    train, char_lengths, train_dropped = prepare_examples(train_records, tokenizer, template, max_len, add_bos)
+    val, _, val_dropped = prepare_examples(val_records, tokenizer, template, max_len, add_bos)
+    print(f"No response targets after truncation: train={len(train_dropped)}, val={len(val_dropped)}; excluded", flush=True)
+    if not train or not val:
+        sys.exit("No usable train or validation examples; increase max_len or check the response fields")
     gbs, mbs = cfg["global_batch_size"], cfg["micro_batch_size"]
     steps_per_epoch = math.ceil(len(train) / gbs)
     total_steps = cfg.get("max_steps") or steps_per_epoch * cfg["epochs"]
 
     # --- model ------------------------------------------------------------------------------
+    model_config = AutoConfig.from_pretrained(cfg["model"], revision=cfg.get("revision"))
+    if device.type == "cuda" and model_config.model_type == "rwkv":
+        context_length = cfg.get("model_kwargs", {}).get("context_length", model_config.context_length)
+        if max_len > context_length:
+            sys.exit("max_len exceeds RWKV context_length; increase model_kwargs.context_length")
+        if context_length > 1024:
+            # The hub kernel has a compile-time Tmax=1024. Changing its Python
+            # max_seq_length cannot resize the CUDA backward buffers.
+            import transformers.models.rwkv.modeling_rwkv as rwkv
+            from rwkv_cuda import load_rwkv_cuda
+            rwkv.rwkv_cuda_kernel = load_rwkv_cuda(context_length)
     load_dtype = torch.bfloat16 if amp_dtype is not None else torch.float32
     model = AutoModelForCausalLM.from_pretrained(cfg["model"], revision=cfg.get("revision"), dtype=load_dtype,
                                                  **cfg.get("model_kwargs", {}))
@@ -337,6 +370,7 @@ def main():
             "model_type": model_type, "lora_targets": targets, "lora_rank": rank, "lora_params_per_rank": per_rank,
             "total_params": total_params, "trainable_params": trainable_params,
             "train_examples": len(train), "val_examples": len(val),
+            "train_dropped_no_targets": train_dropped, "val_dropped_no_targets": val_dropped,
             "train_truncated": sum(e["truncated"] for e in train), "val_truncated": sum(e["truncated"] for e in val),
             "steps_per_epoch": steps_per_epoch, "total_steps": total_steps, "warmup_steps": warmup,
             "epoch_slice_steps": slice_steps,
@@ -345,7 +379,7 @@ def main():
             "torch": torch.__version__, "cuda": torch.version.cuda, "device": str(device),
             "device_name": torch.cuda.get_device_name(0) if device.type == "cuda" else platform.processor(),
             "nvml": monitor.info(),
-            "fast_kernel_packages": fast_kernels_status(model_type)[1] if model_type != "rwkv" else "checked after step 1",
+            "fast_kernel_packages": fast_kernels_status(model_type)[1],
             "versions": {m: __import__(m).__version__ for m in ("transformers", "peft")},
             "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         }
@@ -385,6 +419,8 @@ def main():
         batch = [train[i] for i in epoch_batches[epoch][pos]]
         batch_tokens = sum(len(e["input_ids"]) for e in batch)
         supervised = sum(sum(1 for t in e["labels"][1:] if t != -100) for e in batch)
+        if supervised == 0:
+            raise RuntimeError("Batch has no response targets after causal shift")
 
         if device.type == "cuda":
             torch.cuda.synchronize()
