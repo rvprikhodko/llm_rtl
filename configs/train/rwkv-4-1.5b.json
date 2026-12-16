@@ -2,7 +2,8 @@
   "model": "RWKV/rwkv-4-1b5-pile",
   "revision": "643585471eaf5821d94dfcb498ab5b94a36b42cf",
   "model_kwargs": {
-    "context_length": 2048
+    "context_length": 2048,
+    "rescale_every": 0
   },
   "train_file": "dataset/filtered/train.jsonl",
   "val_file": "dataset/filtered/val.jsonl",

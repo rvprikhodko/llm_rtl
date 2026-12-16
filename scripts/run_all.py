@@ -5,6 +5,7 @@ Stages run for all models before the next stage starts, so a model that cannot t
 A failed model is skipped in later stages; the remaining models continue.
 
 The pipeline is restartable: finished work is skipped, interrupted training is resumed with --resume.
+Partial seed directories without trainer_state.pt are deleted before each fresh attempt.
 Progress is written to runs/run_all/status.json, child output to runs/run_all/logs/.
 
 Usage:
@@ -14,7 +15,9 @@ Usage:
 """
 import argparse
 import json
+import os
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -28,6 +31,14 @@ DEFAULT_LRS = [5e-5, 1e-4, 2e-4, 5e-4, 1e-3, 2e-3, 5e-3]
 
 def now():
     return time.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def remove_readonly(function, path, exc_info):
+    """Allow removal of read-only remnants; propagate other filesystem errors."""
+    if not isinstance(exc_info[1], PermissionError):
+        raise exc_info[1]
+    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IXUSR)
+    function(path)
 
 
 class Pipeline:
@@ -53,14 +64,27 @@ class Pipeline:
         self.failed.add(model)
         self.mark(model, stage, "failed", detail)
 
-    def call(self, cmd, log_name):
+    def call(self, cmd, log_name, training_output=None):
         """Run a child process with output appended to its log; retry once on failure."""
         log = self.home / "logs" / f"{log_name}.log"
         for attempt in range(1 + self.args.retries):
+            attempt_cmd = list(cmd)
+            if training_output is not None:
+                # Re-check before every attempt: the preceding process may have
+                # created either an incomplete directory or a resumable state.
+                if (training_output / "trainer_state.pt").is_file():
+                    attempt_cmd.append("--resume")
+                elif training_output.exists():
+                    target = training_output.resolve()
+                    main_root = (self.runs / "main").resolve()
+                    if target == main_root or not target.is_relative_to(main_root):
+                        raise ValueError(f"Refusing to delete training directory outside {main_root}: {target}")
+                    print(f"[{now()}] {log_name}: removing incomplete training directory {target}", flush=True)
+                    shutil.rmtree(target, onerror=remove_readonly)
             with open(log, "a", encoding="utf-8") as f:
-                f.write(f"\n=== {now()} attempt {attempt + 1}: {' '.join(cmd)}\n")
+                f.write(f"\n=== {now()} attempt {attempt + 1}: {' '.join(attempt_cmd)}\n")
                 f.flush()
-                code = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT).returncode
+                code = subprocess.run(attempt_cmd, stdout=f, stderr=subprocess.STDOUT).returncode
             if code == 0:
                 return 0
             print(f"[{now()}] {log_name}: exit code {code}, see {log}", flush=True)
@@ -137,15 +161,8 @@ class Pipeline:
                 continue
             cmd = [sys.executable, str(SCRIPTS / "train_lora.py"), "--config", config, "--lr-from", str(lr_json),
                    "--seed", str(seed), "--output", str(out), *self.overrides(model)]
-            if (out / "trainer_state.pt").exists():
-                cmd.append("--resume")
-            elif out.exists() and any(out.iterdir()):
-                # crashed before the first checkpoint: keep the remains for inspection, start again
-                out.rename(out.with_name(f"{out.name}.incomplete-{time.strftime('%Y%m%d-%H%M%S')}"))
             self.mark(model, stage, "running")
-            code = self.call(cmd, f"{model}-s{seed}")
-            if code != 0 and (out / "trainer_state.pt").exists() and "--resume" not in cmd:
-                code = self.call(cmd + ["--resume"], f"{model}-s{seed}")
+            code = self.call(cmd, f"{model}-s{seed}", training_output=out)
             if code != 0 or not (out / "summary.json").exists():
                 return self.fail(model, stage, self.tail(f"{model}-s{seed}"))
             summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
