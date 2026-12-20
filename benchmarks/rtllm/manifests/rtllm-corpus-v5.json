@@ -1,0 +1,10 @@
+{
+  "snapshot": "rtllm-882030d9e61b7787",
+  "id": "882030d9e61b7787774b3ca0d927821858dce17f20f41608c96fdad194cd0517",
+  "manifest_sha256": "79770c2b6f6c528455da347c04590b2b50c39a818644ae558db4b7ccf9d73af0",
+  "case_count": 50,
+  "source_commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+  "parent_snapshot": "rtllm-476829fd2367daf0",
+  "execution_enabled": false,
+  "qualification_required": true
+}

@@ -1,0 +1,50 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/RISC-V/clkgenerator",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "bfc7800fd9ba18c8047b9e1ad864d547c484bbb1110fab518111aae6359b3ec7",
+      "makefile": "71f94141e940d026a93c8f165497f3695f7f24bd1cd53193c6494300759ac25c",
+      "testbench.v": "139d92585a02a081a7031709a64d689ce72fe61b8f34557f4aba77df7acd618d",
+      "verified_clkgenerator.v": "62129a458c3648cde000e1eb0ac149d3970b4160664012afbf6f662811e89a92"
+    }
+  },
+  "adaptation": {
+    "original_top": "clkgenerator",
+    "public_top": "clkgenerator",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "ae9eee53d5ab83584f61d9963a543124fa8cba916f85c0c9af68b0066fc1b24c",
+      "evaluator/testbench.v": "139d92585a02a081a7031709a64d689ce72fe61b8f34557f4aba77df7acd618d",
+      "oracle/project/filelist.f": "e635da4e4d53d2e83489e2ea655cc39f6aeb227e2df73d74ef56bad1025c6a96",
+      "oracle/project/rtl/clkgenerator.v": "65ea69fac07d66329af011b7447fda4f0583c5ece0c8894662c100c0ede55170",
+      "project/filelist.f": "e635da4e4d53d2e83489e2ea655cc39f6aeb227e2df73d74ef56bad1025c6a96",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/clkgenerator.v": "eebef71b060fbc3a2191b2d7ea35573b7e6fa346262d17e24cf147ab6fa840f8",
+      "project/TASK.md": "859a744b2ad22ceaf5e5e0aa17fae629cb6c4352d204a183e37fe6ae08619ca3",
+      "prompts/01_task.txt": "859a744b2ad22ceaf5e5e0aa17fae629cb6c4352d204a183e37fe6ae08619ca3",
+      "provenance.json": "5979cfbffc305b5068e14e50ef36f8609558c2bf1cec3509b1d80b5b53ff4199",
+      "source/design_description.txt": "bfc7800fd9ba18c8047b9e1ad864d547c484bbb1110fab518111aae6359b3ec7",
+      "source/makefile": "71f94141e940d026a93c8f165497f3695f7f24bd1cd53193c6494300759ac25c",
+      "source/testbench.v": "139d92585a02a081a7031709a64d689ce72fe61b8f34557f4aba77df7acd618d",
+      "source/verified_clkgenerator.v": "62129a458c3648cde000e1eb0ac149d3970b4160664012afbf6f662811e89a92"
+    },
+    "visible_contract": "Это поведенческий генератор для симуляции; синтез не требуется. Параметр PERIOD=10 задаёт период в наносекундах. Поддержи чётные PERIOD>=2; проверяются 2, 6, 10, 14. Начальное clk=0; первое переключение через PERIOD/2 нс, затем переключения через каждые PERIOD/2 нс. Используй `timescale 1ns/1ps.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": true
+  }
+}

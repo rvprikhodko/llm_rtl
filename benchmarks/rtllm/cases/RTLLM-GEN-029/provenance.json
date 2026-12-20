@@ -1,0 +1,61 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Memory/FIFO/asyn_fifo",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "26037554c6ccc19811444a1bbeb9bc811dd42e8f41de6a2503b906a35f2eab7b",
+      "makefile": "651afe5cd1e556cc4fc138066e0a96984c32bb50e9d5a802993a138d76f6a977",
+      "rempty.txt": "d7dfcf7c4aa0b7ee4ff8599fe3f5906265f3b9115e7c236bf9ae0b61736d0adc",
+      "tdata.txt": "8fcbfdc2b1dc5ffd522e6f48ef160cc1e1e5fe34ec7dbff9946e8a89b61b558a",
+      "testbench.v": "fe6b07020d96443909b5c65f7db742d25bb9bf066eebc563bbbe6452376a5183",
+      "verified_asyn_fifo.v": "a209fc65f57bcda0fa930944653f047a8cd530f3bde5f015e4bebb10c58b1a49",
+      "wfull.txt": "d2b19da174137eb2de9340c171427f2aaa096215160698afda150c8299dc37d4"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_asyn_fifo",
+    "public_top": "asyn_fifo",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "7b0030f4b17dfbf47d1ada571305aaae0d040705e39d5eb4314d736e87d25005",
+      "evaluator/data/rempty.txt": "d7dfcf7c4aa0b7ee4ff8599fe3f5906265f3b9115e7c236bf9ae0b61736d0adc",
+      "evaluator/data/tdata.txt": "8fcbfdc2b1dc5ffd522e6f48ef160cc1e1e5fe34ec7dbff9946e8a89b61b558a",
+      "evaluator/data/wfull.txt": "d2b19da174137eb2de9340c171427f2aaa096215160698afda150c8299dc37d4",
+      "evaluator/testbench.v": "fe6b07020d96443909b5c65f7db742d25bb9bf066eebc563bbbe6452376a5183",
+      "oracle/project/filelist.f": "84e37a8969f860a3ed1d5791a3606b1a5f62c191f001c8541b722e3f61786b04",
+      "oracle/project/rtl/asyn_fifo.v": "b9cfdf861ee953e04873738faaecd88b507486d19eb3ec4ebc507585e45e47b8",
+      "project/filelist.f": "84e37a8969f860a3ed1d5791a3606b1a5f62c191f001c8541b722e3f61786b04",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/asyn_fifo.v": "e9c52306e11409952d75be493fc78cb76e561542193c6d796a27e958a243dcca",
+      "project/TASK.md": "52dc476ef956d3451317a63e38005b13565fb3aa6e98c6ef2b8847b53e194424",
+      "prompts/01_task.txt": "52dc476ef956d3451317a63e38005b13565fb3aa6e98c6ef2b8847b53e194424",
+      "provenance.json": "5c89d7230a4707e61122950a8f769198bc0904ef47e437fc5c62aa803da16060",
+      "source/design_description.txt": "26037554c6ccc19811444a1bbeb9bc811dd42e8f41de6a2503b906a35f2eab7b",
+      "source/makefile": "651afe5cd1e556cc4fc138066e0a96984c32bb50e9d5a802993a138d76f6a977",
+      "source/rempty.txt": "d7dfcf7c4aa0b7ee4ff8599fe3f5906265f3b9115e7c236bf9ae0b61736d0adc",
+      "source/tdata.txt": "8fcbfdc2b1dc5ffd522e6f48ef160cc1e1e5fe34ec7dbff9946e8a89b61b558a",
+      "source/testbench.v": "fe6b07020d96443909b5c65f7db742d25bb9bf066eebc563bbbe6452376a5183",
+      "source/verified_asyn_fifo.v": "a209fc65f57bcda0fa930944653f047a8cd530f3bde5f015e4bebb10c58b1a49",
+      "source/wfull.txt": "d2b19da174137eb2de9340c171427f2aaa096215160698afda150c8299dc37d4"
+    },
+    "visible_contract": "Проверяются WIDTH=4 или 8 и DEPTH=4, 8, 16. Сбросы wrstn и rrstn активны нулём и подаются одновременно; они очищают указатели, wfull=0, rempty=1. Запись принимается на фронте wclk при winc=1 и wfull=0; чтение — на фронте rclk при rinc=1 и rempty=0. rdata обновляется прочитанным старейшим словом после фронта rclk. При полном FIFO запись игнорируется; при пустом чтение игнорируется. Локальные full/empty обязаны блокировать следующую операцию сразу после достижения границы; снятие флага после изменения удалённого указателя допускает до 4 фронтов соответствующего домена. Порядок слов сохраняется при обороте указателей. Независимый сброс одного домена и метастабильность физической схемы не оцениваются.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": true,
+    "oracle_timescale_added": false,
+    "oracle_patch": "oracle/reference-fix.patch",
+    "reason": "Use actual local Gray pointer for local full/empty. Registered local wptr/rptr lag by one edge and admit overflow/underflow."
+  }
+}

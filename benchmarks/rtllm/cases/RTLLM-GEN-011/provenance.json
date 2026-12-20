@@ -1,0 +1,50 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Comparator/comparator_3bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "977cd1b8e6b773df16de4fdca3f6dea30dc46455c82042ef20ec2948604b6c1b",
+      "makefile": "9aa3b414c9f4900ea9e4058d56c85be4ebe9357d4eaafaf826ac562f660f7144",
+      "testbench.v": "f96e7996fd5f5cd0a2cfc6c7bfdd658d5d4137df8722897820ddfb238c65d06c",
+      "verified_comparator_3bit.v": "7f331b457a27a90ef781081ca3338218acbb8f640890f4a1676f9f8e21307407"
+    }
+  },
+  "adaptation": {
+    "original_top": "comparator_3bit",
+    "public_top": "comparator_3bit",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "9e83019aef8e7614d254005addd7f67760373e3b7d480881378868a7b2a5c32f",
+      "evaluator/testbench.v": "f96e7996fd5f5cd0a2cfc6c7bfdd658d5d4137df8722897820ddfb238c65d06c",
+      "oracle/project/filelist.f": "7a8d3c4341922920930510d0084c92c5dcf7fb15cb1079f61fd02d035e97bfc2",
+      "oracle/project/rtl/comparator_3bit.v": "f20a0ea6b8e785eca0c3ee8500004f9619afe3edfa2d707e0a8a706438d4f407",
+      "project/filelist.f": "7a8d3c4341922920930510d0084c92c5dcf7fb15cb1079f61fd02d035e97bfc2",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/comparator_3bit.v": "8c094ee140786f4b834ddc3e5a5251ed5e7d94b823b2c2df9d61c3098da53bbe",
+      "project/TASK.md": "a93b46473631dadee1847e8f8001360b2f2efcb6ff860d17442fa766369a6e54",
+      "prompts/01_task.txt": "a93b46473631dadee1847e8f8001360b2f2efcb6ff860d17442fa766369a6e54",
+      "provenance.json": "47fd2feeabfe6094d25377b24b8bad46a229b77ade6671a04d575b3bc8eee46d",
+      "source/design_description.txt": "977cd1b8e6b773df16de4fdca3f6dea30dc46455c82042ef20ec2948604b6c1b",
+      "source/makefile": "9aa3b414c9f4900ea9e4058d56c85be4ebe9357d4eaafaf826ac562f660f7144",
+      "source/testbench.v": "f96e7996fd5f5cd0a2cfc6c7bfdd658d5d4137df8722897820ddfb238c65d06c",
+      "source/verified_comparator_3bit.v": "7f331b457a27a90ef781081ca3338218acbb8f640890f4a1676f9f8e21307407"
+    },
+    "visible_contract": "Беззнаковое комбинационное сравнение всех входов 0..7. Ровно один из A_greater, A_equal, A_less равен 1. Остальные два равны 0. Неопределённые значения выходов недопустимы.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": false
+  }
+}

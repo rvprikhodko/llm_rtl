@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Other/fixed_point_substractor",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "7159e5359c9c93aff9b73714997c9f29c493bb0c5ba81e9b1cdd98f555faab17",
+      "makefile": "08e64e42da9ead6ca5700c90077cbaa2e25e08c361a0fd18122ad36efa50bef4",
+      "testbench.v": "474170110696301028acea02492eaec591b7d3fbb27863530281860284661a07",
+      "verified_fixed_point_substractor.v": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca"
+    }
+  },
+  "adaptation": {
+    "original_top": "fixed_point_subtractor",
+    "public_top": "fixed_point_subtractor",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

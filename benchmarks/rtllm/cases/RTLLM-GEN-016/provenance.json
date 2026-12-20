@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Multiplier/multi_8bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "8d21cf2b47a9c529eb0830ca6eb3ca4b9021be254eeed2063319f18a9d601895",
+      "makefile": "036da75f04527d7c75e1d34bb3f798dc55a21ac8b6d5668008ef78a5d051da11",
+      "testbench.v": "d3cae1657ade1c6443e3a33e85417aaa61f55db12bc5fff20d7e5d5d689276e9",
+      "verified_multi_8bit.v": "2dbbc317ac7f55a4be3b4a763df9226969ec98bc05c7162c16b206a3b563321b"
+    }
+  },
+  "adaptation": {
+    "original_top": "multi_8bit",
+    "public_top": "multi_8bit",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

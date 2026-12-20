@@ -1,0 +1,28 @@
+{
+  "schema_version": "vai.evaluator-revision-lock.v2",
+  "agent_image_id": "sha256:a4be616babd7a95c48fa3d4ffc3d751928f61129a2316b1cddfefdc256cd5177",
+  "evaluator_image_id": "sha256:f5bc020d57052c4461b5d600280fa520cb3e0ddba7b784ae34212a9fbd3a08e0",
+  "previous_environment_lock_sha256": "32d7b3e1d29ae43300d2a6312e2e515e503a98f8ca4f8f3fa2d517756753f6bb",
+  "network": "none",
+  "evaluator_extension": {
+    "path": "docker/fifo_fsm_engine.py",
+    "sha256": "3023d1e1ead398612b074ed960a421b501c9b289b50975e02573415054f86b9c",
+    "profile": "fifo-fsm-v1",
+    "delivery": "read-only file mount; immutable original evaluator image"
+  },
+  "toolchain": {
+    "iverilog_debian": "11.0-1.1+b1",
+    "yosys_debian": "0.23-6",
+    "evaluator_engine_sha256": "a81073dc08a7f3396aff54daa2bc5a6cc5580bcec6302c0b5dca0d82f10c15a2"
+  },
+  "previous_extended_lock_sha256": "c61f4ee31f7fe7c2ffe5d4cdad2cd99a4e97d9d96f4c88be26627eedb2b6cb3c",
+  "evaluator_revision": {
+    "path": "docker/evaluator_engine_v2.py",
+    "sha256": "51e69c0dbd42729c52414f3321b0cb4ea8dd8f2a27b29e9a06cee49266978ac5",
+    "parent_sha256": "a81073dc08a7f3396aff54daa2bc5a6cc5580bcec6302c0b5dca0d82f10c15a2",
+    "version": "vai.evaluator.v2",
+    "change": "HDL-004: include module-level continuous AST_ASSIGN in next-state destinations",
+    "delivery": "read-only file mount; same immutable evaluator image"
+  },
+  "qualification_policy": "Required before regrading; unchanged functional tests and frozen candidates"
+}

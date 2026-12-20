@@ -1,0 +1,74 @@
+[
+  {
+    "id": "read_address_zero",
+    "file": "qualification/mutants/read_address_zero.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "0ba0db1e329a7eaa085815b8bd22e5fa433af80b8c8b4ab9d0f854697b3b1d52"
+  },
+  {
+    "id": "full_stuck_zero",
+    "file": "qualification/mutants/full_stuck_zero.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "946b85028a792097ef868cb5610348120119cc97a05762d2be6c8aeedf89e09c"
+  },
+  {
+    "id": "empty_stuck_zero",
+    "file": "qualification/mutants/empty_stuck_zero.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "f0a411ea3ccf03fa2f64e06c0f31c9bd637cc132827af1b0cc78f07ea9d0df53"
+  },
+  {
+    "id": "skip_read_word",
+    "file": "qualification/mutants/skip_read_word.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "838616b516817cd7476f7d859db9baea57a781aa0c3846aaf5e829fb971ed203"
+  },
+  {
+    "id": "drop_data_msb",
+    "file": "qualification/mutants/drop_data_msb.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "134256f2d431e21b12963893d8095d690967c8699143f7ffc174c562358681bd"
+  },
+  {
+    "id": "upstream_boundary_bug",
+    "file": "qualification/mutants/upstream_boundary_bug.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "b9cfdf861ee953e04873738faaecd88b507486d19eb3ec4ebc507585e45e47b8"
+  },
+  {
+    "id": "constant_zero",
+    "file": "qualification/mutants/constant_zero.v",
+    "kind": "constant_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "0a750f99098ea0ab50be5aee5f168794b1cd980d0a9efc834488e80708241082"
+  },
+  {
+    "id": "constant_one",
+    "file": "qualification/mutants/constant_one.v",
+    "kind": "constant_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "60728edba51b1b0c04c25382f5fd49895376e1f84104b5273849afc64335caa9"
+  },
+  {
+    "id": "undriven_outputs",
+    "file": "qualification/mutants/undriven_outputs.v",
+    "kind": "unknown_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "e9c52306e11409952d75be493fc78cb76e561542193c6d796a27e958a243dcca"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-010",
+  "case_version": "rtllm-upstream-import-1.0.0",
+  "title": "adder_8bit",
+  "suite": "rtllm-generation",
+  "category": "Arithmetic",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "adder_8bit",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Adder/adder_8bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "56031f3ec5fae6d1d41154a71bf238410847de0e5e28e23f111af171f9fc75b4",
+      "makefile": "150a39a6cbf616c69ed2aecbe9f2c0a5d2d5a811a9542e9774d4a825874edf5f",
+      "testbench.v": "226c529e5e64eb272acb1ccb5ced70bdcd28e270f64a51b020f50a2adc7fa9f6",
+      "verified_adder_8bit.v": "ec6f653763cb7ccd07afa7223f4b66d5f9c37f307eb4cb1606fdfa556a7f444f"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-upstream-audit-v1",
+    "source_files": [
+      "rtl/adder_8bit.v"
+    ],
+    "hidden_testbench": "evaluator/testbench.v",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/adder_8bit.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_audit_and_contract_review_required",
+  "model_execution_enabled": false,
+  "contract_status": "original_description_preserved; ambiguity_review_required",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

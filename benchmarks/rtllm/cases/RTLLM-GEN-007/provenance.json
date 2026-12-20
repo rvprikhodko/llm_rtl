@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Accumulator/accu",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "b90ba45a643f49833e221fbe0cd27c92356a76bd4ce9df5b4ccdbf134208a048",
+      "makefile": "117debf6e3cc66dfb8a4c2745af69712ba89520e98c388277f56f7099e5e3926",
+      "testbench.v": "caa0a4c575f65691ab0dc1ceb018a64611b64cf3f6a20049c6f191c720f724b0",
+      "verified_accu.v": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_accu",
+    "public_top": "accu",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

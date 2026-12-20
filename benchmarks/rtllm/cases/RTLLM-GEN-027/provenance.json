@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Control/Counter/up_down_counter",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "c14e7e7b9c465d9b65a4e69ea437ca57c76fae5ef9dbd7711aff5765745efcaa",
+      "makefile": "4ae77da544244cdc15e33b5380321b44e4729e3042c1d14df4ca82e526e7fb7e",
+      "testbench.v": "d7fde8db2019384d00c5933ebad11757a37f2e21e49c0e778986f57739723f95",
+      "verified_up_down_counter.v": "4af9a3fe6a61aefa2e6ba8df99bf10e2f1432a9c2cf460b8267d2ce14e739445"
+    }
+  },
+  "adaptation": {
+    "original_top": "up_down_counter",
+    "public_top": "up_down_counter",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

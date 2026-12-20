@@ -1,0 +1,50 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Control/Counter/ring_counter",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "c39396bb8dada70508d378d8863a5da6d1a6adb8543f479ecdc58a957e9d9420",
+      "makefile": "43e596b454046f494154d62f31770207c05946ceb0792668429b3fd144ebb65c",
+      "testbench.v": "d9af8fbe1dc239eefc56c05025d3379a313b6abe3d3dd1a39c12fa2c9964705d",
+      "verified_ring_counter.v": "7697be7e93b8d745acfb86073a28a495b9876b6fb25c673fae427238fb5de62a"
+    }
+  },
+  "adaptation": {
+    "original_top": "ring_counter",
+    "public_top": "ring_counter",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "70e998a969a7d94a7620f6bda76001d27371a041988a08def27717171759a1a6",
+      "evaluator/testbench.v": "d9af8fbe1dc239eefc56c05025d3379a313b6abe3d3dd1a39c12fa2c9964705d",
+      "oracle/project/filelist.f": "d806ee522a80371baf2a03d488c5e2ad4b881824669d9c99a52ac9de2b2a730b",
+      "oracle/project/rtl/ring_counter.v": "b8f9109b97063fdabb5edc1fe9e69ca1f27fd703443af3795274fefe984a8f07",
+      "project/filelist.f": "d806ee522a80371baf2a03d488c5e2ad4b881824669d9c99a52ac9de2b2a730b",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/ring_counter.v": "46292854f25aa34d0738b3a81c5db4eef6b2f5b61de55475649afaf565c9478a",
+      "project/TASK.md": "ab96875e435c8f63aaed3b3db86b397b0a90861b4e07faf45a73cc947b06d99f",
+      "prompts/01_task.txt": "ab96875e435c8f63aaed3b3db86b397b0a90861b4e07faf45a73cc947b06d99f",
+      "provenance.json": "cc40c306fa9a52ad4e26ef3a59946e67a75b34f20e2c06cfdb90e58708bda855",
+      "source/design_description.txt": "c39396bb8dada70508d378d8863a5da6d1a6adb8543f479ecdc58a957e9d9420",
+      "source/makefile": "43e596b454046f494154d62f31770207c05946ceb0792668429b3fd144ebb65c",
+      "source/testbench.v": "d9af8fbe1dc239eefc56c05025d3379a313b6abe3d3dd1a39c12fa2c9964705d",
+      "source/verified_ring_counter.v": "7697be7e93b8d745acfb86073a28a495b9876b6fb25c673fae427238fb5de62a"
+    },
+    "visible_contract": "Асинхронный активный единицей reset устанавливает out=8'b00000001. На каждом положительном фронте без reset единица сдвигается к старшему разряду и после бита 7 возвращается к биту 0. В out всегда одна единица после сброса.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": false
+  }
+}

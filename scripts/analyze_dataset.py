@@ -5,7 +5,7 @@ optional iverilog syntax check and overlap with the corrected RTLLM corpus.
 
 Usage:
   python scripts/analyze_dataset.py dataset/Resyn27k.json --out dataset/analysis \
-      --rtllm vai-experiments-rtllm/datasets/trusted/rtllm-882030d9e61b7787/cases [--iverilog]
+      --rtllm benchmarks/rtllm/cases [--iverilog]
 """
 import argparse
 import collections

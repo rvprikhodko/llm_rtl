@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Memory/Shifter/LFSR",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "6154471fcc6d73a92fdd13b0a0f574806700aafb11ec3eaec48bc25d49e4c0cb",
+      "makefile": "d05b7409b95b6a823ab448045356b1844b52ef2d652d7800282476cc110fb69d",
+      "testbench.v": "0c94cafa29ada46b0e8fbc0d1bd15ff33ad0afa4db98c37f74d7e880647cac13",
+      "verified_LFSR.v": "445e1e00eb81aee75b6d7fdd76695c9b2ae73ac9c5105615f75d4b9f2c57af77"
+    }
+  },
+  "adaptation": {
+    "original_top": "LFSR",
+    "public_top": "LFSR",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

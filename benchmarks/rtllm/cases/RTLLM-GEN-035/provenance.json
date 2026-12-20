@@ -1,0 +1,50 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Frequency divider/freq_divbyeven",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "8d21daafb7625029d7e32791387d3f66cb0a0bf4ee5ec3a6fee20b9738a5f729",
+      "makefile": "27381669a8ec708d4c1dd12d4cea94379b245881703413a96bb7bd45eafc65a2",
+      "testbench.v": "284e3f676f8ec1f23b39a8ad939695228dc6d2e34116495ecbbb3c161bf851b1",
+      "verified_freq_divbyeven.v": "e9665cac8a75ec9871c4bb4a1425f6075b902d6c05d584fad0a37bfbc6e7f473"
+    }
+  },
+  "adaptation": {
+    "original_top": "freq_divbyeven",
+    "public_top": "freq_divbyeven",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "38c9aec237705cb654c8b62eff708515b7ff0c178c7e8bb36aed3d67ea44245b",
+      "evaluator/testbench.v": "284e3f676f8ec1f23b39a8ad939695228dc6d2e34116495ecbbb3c161bf851b1",
+      "oracle/project/filelist.f": "0945aeea5c9373471fb4011a5f6c3c68bbdf5b6eb3e08a0b77259061735535ce",
+      "oracle/project/rtl/freq_divbyeven.v": "255631a4c6398f318a6a175129069b95bfaaad52830b6940d3d7b7b448b4f5f8",
+      "project/filelist.f": "0945aeea5c9373471fb4011a5f6c3c68bbdf5b6eb3e08a0b77259061735535ce",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/freq_divbyeven.v": "3902cb54c4cb55931f62d0250b34782dd1f47aa5a1283701fe762dc1984a32dc",
+      "project/TASK.md": "b3cb17b7dc6f96b2e106b311a64bd85c408fdf2b2adceea9c9557053a4afd49d",
+      "prompts/01_task.txt": "b3cb17b7dc6f96b2e106b311a64bd85c408fdf2b2adceea9c9557053a4afd49d",
+      "provenance.json": "9ce1947d8b74a91963ed9c3a58d791d10af60a28868da0998fa6f59d39933a81",
+      "source/design_description.txt": "8d21daafb7625029d7e32791387d3f66cb0a0bf4ee5ec3a6fee20b9738a5f729",
+      "source/makefile": "27381669a8ec708d4c1dd12d4cea94379b245881703413a96bb7bd45eafc65a2",
+      "source/testbench.v": "284e3f676f8ec1f23b39a8ad939695228dc6d2e34116495ecbbb3c161bf851b1",
+      "source/verified_freq_divbyeven.v": "e9665cac8a75ec9871c4bb4a1425f6075b902d6c05d584fad0a37bfbc6e7f473"
+    },
+    "visible_contract": "Параметр NUM_DIV принимает чётные значения 2..32, значение по умолчанию 6. Асинхронный активный нулём rst_n очищает счётчик и clk_div. После снятия сброса clk_div переключается через каждые NUM_DIV/2 положительных фронтов.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": false
+  }
+}

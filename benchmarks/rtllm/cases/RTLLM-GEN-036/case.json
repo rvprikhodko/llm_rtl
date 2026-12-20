@@ -1,0 +1,56 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-036",
+  "case_version": "rtllm-upstream-import-1.0.0",
+  "title": "freq_divbyfrac",
+  "suite": "rtllm-generation",
+  "category": "Miscellaneous",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "freq_divbyfrac",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Frequency divider/freq_divbyfrac",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "1ec158d00b58c44e167142f10fbd87b9182dc4c2c6c15f24f80ae8a9e6ba6881",
+      "makefile": "be6b37aa816dd1d92a005c550013cd6a8ad62da9131e25b9c169a5cc6ccad57e",
+      "testbench.v": "b9ce1c1af21970c3f039fc6324a6746c91fd85138de3dc1fa1414285c72bddcf",
+      "verified_freq_divbyfrac.v": "b252ccc57171c1807f30bcd7ddd9064d66c424108f361e2d050cefce6714edcd"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-upstream-audit-v1",
+    "source_files": [
+      "rtl/freq_divbyfrac.v"
+    ],
+    "hidden_testbench": "evaluator/testbench.v",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/freq_divbyfrac.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_audit_and_contract_review_required",
+  "model_execution_enabled": false,
+  "contract_status": "original_description_preserved; ambiguity_review_required",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

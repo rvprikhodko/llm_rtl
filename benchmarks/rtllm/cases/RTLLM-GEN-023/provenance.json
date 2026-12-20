@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Substractor/sub_64bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "7a13380004226e8405fb8fe44ad038e9f564ebbce6e9295f1b0856c6492f5b5d",
+      "makefile": "3de628f419ba554b60aedd523069721e5ba1b4077a8e0bb6400ee0e651dcfab5",
+      "testbench.v": "8ebb6dc553459da7292651cf9c350a062cec1a309c8e18f340e22d00aadfe1fc",
+      "verified_sub_64bit.v": "93caba743a1839915ef7a306bfee4a8b48a564753d63c2141196dcecf43daf7c"
+    }
+  },
+  "adaptation": {
+    "original_top": "sub_64bit",
+    "public_top": "sub_64bit",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

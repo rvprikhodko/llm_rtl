@@ -1,0 +1,107 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/serial2parallel",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "0730e357999dae6475a27a96c2993520a6f46c03b8d12978195adb4e0cd08682",
+      "makefile": "07f77ce13d00fc4e37ab865a015f0d31b6da8c294ccfceb95faae9c8a2eaaf49",
+      "testbench.v": "46dc38c814e75fe6806820fc4fdccc687a775f2b4c2004793ad6a9496382a0e6",
+      "verified_serial2parallel.v": "a8c4734b6c7551b1a3e15df46a1f1cd6546d18f451fd3ba944445a76e75ac03a"
+    }
+  },
+  "adaptation": {
+    "original_top": "serial2parallel",
+    "public_top": "serial2parallel",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": {
+    "id": "RTLLM-GEN-006",
+    "title": "Преобразование последовательного потока в 8 бит",
+    "source_directory": "Miscellaneous/Others/serial2parallel",
+    "source_commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "task_type": "spec_to_rtl",
+    "track": "rtllm_adapted_generation",
+    "status": "proposed_not_imported_not_qualified",
+    "contract_proposal": {
+      "module": "serial2parallel",
+      "ports": {
+        "clk": 1,
+        "rst_n": 1,
+        "din_serial": 1,
+        "din_valid": 1,
+        "dout_parallel": 8,
+        "dout_valid": 1
+      },
+      "behavior": "Receive 8 consecutive din_valid=1 samples, MSB first. Output word and one-cycle dout_valid on the following, ninth edge. Ignore input at output edge even if din_valid=1. din_valid=0 before collecting eight bits aborts the partial word. Hold last dout_parallel between outputs.",
+      "reset": "asynchronous active low; clear partial word and outputs"
+    },
+    "hidden_check_plan": [
+      "interface and reset",
+      "all 256 complete bytes",
+      "MSB-to-LSB input order",
+      "no output before eighth bit",
+      "output at ninth edge and one-cycle valid",
+      "ignore ninth-edge input and continuous groups",
+      "abort partial word at each position on din_valid=0",
+      "reset at each position and pending output"
+    ],
+    "qualification_mutants": [
+      "reverse bit order",
+      "emit on eighth edge",
+      "accept ninth-edge input into next word",
+      "keep partial count across din_valid=0",
+      "dout_valid stays high",
+      "ignore reset"
+    ],
+    "visible_spec_clarifications": [
+      "Видимая спецификация должна явно говорить, что пауза din_valid обрывает неполное слово. Это соответствует выбранному эталону, но не следует однозначно из общей фразы eight valid inputs.",
+      "Девятый такт выдачи не принимает бит следующего слова. Публикуем это правило в задании."
+    ],
+    "source_files": {
+      "Miscellaneous/Others/serial2parallel/design_description.txt": {
+        "sha256": "0730e357999dae6475a27a96c2993520a6f46c03b8d12978195adb4e0cd08682",
+        "bytes": 1671,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/serial2parallel/design_description.txt"
+      },
+      "Miscellaneous/Others/serial2parallel/makefile": {
+        "sha256": "07f77ce13d00fc4e37ab865a015f0d31b6da8c294ccfceb95faae9c8a2eaaf49",
+        "bytes": 306,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/serial2parallel/makefile"
+      },
+      "Miscellaneous/Others/serial2parallel/testbench.v": {
+        "sha256": "46dc38c814e75fe6806820fc4fdccc687a775f2b4c2004793ad6a9496382a0e6",
+        "bytes": 1932,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/serial2parallel/testbench.v"
+      },
+      "Miscellaneous/Others/serial2parallel/verified_serial2parallel.v": {
+        "sha256": "a8c4734b6c7551b1a3e15df46a1f1cd6546d18f451fd3ba944445a76e75ac03a",
+        "bytes": 762,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/serial2parallel/verified_serial2parallel.v"
+      }
+    },
+    "agent_receives": [
+      "normalized task with full observable contract",
+      "interface-only RTL stub",
+      "fixed filelist",
+      "standard compiler/simulator/synthesis tools"
+    ],
+    "agent_excluded": [
+      "upstream reference RTL",
+      "upstream testbench",
+      "hidden testbench",
+      "oracle models",
+      "mutation variants",
+      "other trials",
+      "upstream generated answers"
+    ],
+    "qualification_status": "not_run"
+  },
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

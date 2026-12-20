@@ -1,0 +1,924 @@
+{
+  "schema_version": "vai.rtllm-registry.v6",
+  "corpus_snapshot": "rtllm-882030d9e61b7787",
+  "cases": {
+    "RTLLM-GEN-001": {
+      "title": "adder_bcd",
+      "source_case_sha256": "5078b1bd5bb7982aab2418e00d6e5e33d6eefb5b4c2209cc8b5e87fd1d7b8cfc",
+      "scope_ru": "Полный перебор BCD A/B=0..9 и Cin.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Для A/B=10..15 поведение не задано."
+      ],
+      "coverage_ru": [
+        "Проверяет все 200 допустимые BCD-входа",
+        "Проверяет Sum и Cout после коррекции"
+      ],
+      "supplemental": "tests/RTLLM-GEN-001.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-002": {
+      "title": "adder_pipe_64bit",
+      "source_case_sha256": "8032788f0a710ba7589f9f4df262e59822b0be914966fe653d874f158b668786",
+      "scope_ru": "Проверка суммы и порядка выходных токенов с очередью ожидаемых значений.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Точная latency не задаётся. Проверяется только сохранение порядка, корректность результата при o_en и выдача всех результатов после drain до 32 тактов."
+      ],
+      "coverage_ru": [
+        "Carry edge векторы",
+        "Непрерывные и разреженные i_en",
+        "Порядок выдачи совпадает с порядком принятых операций"
+      ],
+      "supplemental": "tests/RTLLM-GEN-002.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-003": {
+      "title": "RAM",
+      "source_case_sha256": "cf6e73ba88fb95474c6fb9454b3d7171e86777082a6147bc9ade3b64e6d95b53",
+      "scope_ru": "Реализуй RAM из 8 слов по 6 бит. Сохрани существующие порты с 8-битными адресами. Допустимые адреса: 0..7. Параметры WIDTH/DEPTH в этой фиксированной задаче не задаются.\nrst_n — асинхронный активный низкий сброс. Пока rst_n=0, все слова и read_data равны 0. Сброс имеет приоритет над операциями. До первого сброса состояние не определено.\nЗапись и чтение выполняются на положительном фронте clk. При write_en=1 и допустимом write_addr сохраняется write_data. Недопустимый адрес записи игнорируется без усечения или циклической адресации.\nПри read_en=1 и допустимом read_addr выход read_data получает содержимое выбранного слова. При read_en=0 или недопустимом адресе чтения read_data получает 0.\nЧтение и запись независимы. При совпадении адресов read_data получает старое значение до записи на этом фронте (read-first). Между фронтами read_data сохраняется, кроме асинхронного сброса.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный набор тестов не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Нормативный адаптированный контракт, целевые отрицательные контроли."
+      ],
+      "supplemental": "tests/RTLLM-GEN-003.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "77390c07494b71f71abf8ace0943b87a8bf7c254811425b25576e312992f2de6",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-004": {
+      "title": "sequence_detector",
+      "source_case_sha256": "4414c2530037d19dc637bb93444fcc215580d46f6fb0ac52b7c5ef168ca96bc3",
+      "scope_ru": "existing repaired tests retained",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Сохранены private TB полного потока, перекрытия и асинхронного reset"
+      ],
+      "supplemental": null,
+      "coverage_status": "retained_repaired",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-005": {
+      "title": "parallel2serial",
+      "source_case_sha256": "c895809b643a0a86442a36039f70f177c178a0be18f0e1715915dbe608e4052d",
+      "scope_ru": "Захват d при valid_out, MSB→LSB за четыре такта; стартовая фаза не фиксируется.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Захват d при valid_out, MSB→LSB за четыре такта; стартовая фаза не фиксируется."
+      ],
+      "supplemental": "tests/RTLLM-GEN-005.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "6e33e9ff574126adc4e6078c73cd119a97dd15866aa79c046f3815372567b648",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-006": {
+      "title": "serial2parallel",
+      "source_case_sha256": "d85a769ef50906120977326840140f81a85acb6653b1d43bf266b4283651feb4",
+      "scope_ru": "Восемь valid-битов MSB→LSB; выдача в следующем такте, этот такт игнорирует вход.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Восемь valid-битов MSB→LSB; выдача в следующем такте, этот такт игнорирует вход."
+      ],
+      "supplemental": "tests/RTLLM-GEN-006.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "15a75127ced974432238f064ec7f3a85536e3b7b22814dc943fe1106cdc96be0",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-007": {
+      "title": "accu",
+      "source_case_sha256": "6125805e720f8b7cdb87ce820c5136048ee8bff9450967111086c5ab34a12b8a",
+      "scope_ru": "Сумма каждых четырёх valid-входов; паузы, новые группы, однократный valid. Допускается одна постоянная фаза выдачи: четвёртый вход или следующий такт.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Сумма каждых четырёх valid-входов; паузы, новые группы, однократный valid. Допускается одна постоянная фаза выдачи: четвёртый вход или следующий такт."
+      ],
+      "supplemental": "tests/RTLLM-GEN-007.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "85f72594a7f064f27312648d3b17ee815cc6c2bb08c341faeddc9bc26520d11f",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-008": {
+      "title": "adder_16bit",
+      "source_case_sha256": "072fd104faf05eff29da338a20b4d6661fe9e1b747b1f4f0fc843e31397de264",
+      "scope_ru": "Граничные и переносные случаи 16-битного сумматора с Cin.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Активный upstream TB использует Cin=0; интерфейс явно включает Cin, поэтому bench проверяет его."
+      ],
+      "coverage_ru": [
+        "Carry на границах разрядов",
+        "Фиксированный набор векторов для Cin=0/1"
+      ],
+      "supplemental": "tests/RTLLM-GEN-008.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "required",
+      "architecture_review_required": true
+    },
+    "RTLLM-GEN-009": {
+      "title": "adder_32bit",
+      "source_case_sha256": "5691255c0be43643aae1652ce3ded71639b861659a7e46517bdd2ef40473b11b",
+      "scope_ru": "Проверка переносов по всем разрядным границам и фиксированные псевдослучайные векторы.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Нет существенной неоднозначности ширины: [32:1] содержит 32 бита."
+      ],
+      "coverage_ru": [
+        "Проверка сумм и C32 на carry boundary",
+        "Фиксированный набор псевдослучайных операндов"
+      ],
+      "supplemental": "tests/RTLLM-GEN-009.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "required",
+      "architecture_review_required": true
+    },
+    "RTLLM-GEN-010": {
+      "title": "adder_8bit",
+      "source_case_sha256": "0c0a6e988644cdcf556a2d5588d2e715379ea0c42517aa40c6cc936e55f202f9",
+      "scope_ru": "Проверка 8-битного сложения по всему пространству входов.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Нет существенной неоднозначности комбинаторной функции."
+      ],
+      "coverage_ru": [
+        "Полный перебор a, b и cin",
+        "Проверка sum и cout"
+      ],
+      "supplemental": "tests/RTLLM-GEN-010.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-011": {
+      "title": "comparator_3bit",
+      "source_case_sha256": "cd44fa05585baa5c40a913c7b20829fc69f837e19eaca50d3950c338186d0bec",
+      "scope_ru": "existing repaired tests retained",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Сохранены существующие private TB с полным перебором 8×8"
+      ],
+      "supplemental": null,
+      "coverage_status": "retained_repaired",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-012": {
+      "title": "comparator_4bit",
+      "source_case_sha256": "b9a8997735e817edc26ae616d65c470b207a9b207379a4ac6aa1c31e6cb4bf11",
+      "scope_ru": "existing repaired tests retained",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Сохранены существующие private TB с полным перебором 16×16"
+      ],
+      "supplemental": null,
+      "coverage_status": "retained_repaired",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-013": {
+      "title": "div_16bit",
+      "source_case_sha256": "99da4952d7c8041c8d1ce4f0cc1bae1e9672005e10eae7d0afb2c116c3de3cb4",
+      "scope_ru": "Проверка unsigned quotient и remainder для ненулевых делителей.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "B=0 не определён; случаи деления на ноль исключены."
+      ],
+      "coverage_ru": [
+        "Делители от 1 до 255",
+        "Нулевой и максимальный dividend, граничные делители"
+      ],
+      "supplemental": "tests/RTLLM-GEN-013.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-014": {
+      "title": "radix2_div",
+      "source_case_sha256": "7bb15b4e3a1b1219af21273904a396cbbb274d4897e72d0f3627c5593691edfc",
+      "scope_ru": "existing repaired tests retained",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Сохранены private TB signed/unsigned, handshake и backpressure"
+      ],
+      "supplemental": null,
+      "coverage_status": "retained_repaired",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-015": {
+      "title": "multi_16bit",
+      "source_case_sha256": "57b59559a00784c55d444227b5863d99cfd75ab49580da9e6b1f4bc1d2386ebe",
+      "scope_ru": "Одна операция unsigned 16×16 от start до done; перед каждой транзакцией выполняется reset, start удерживается на протяжении вычисления.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Повторные операции без reset не проверяются: описание не говорит, что yout_r очищается при новом start.",
+        "Приёмка подтверждает операции после полного сброса. Повторный start без reset не является новым обязательным критерием для сохранённых кандидатов."
+      ],
+      "coverage_ru": [
+        "0, 1, старший бит, разреженные шаблоны и 0xffff",
+        "Reset между отдельными вычислениями",
+        "start остаётся высоким до done, как требует счётчик prompt",
+        "Сравнение yout с произведением при done"
+      ],
+      "supplemental": "tests/RTLLM-GEN-015.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-016": {
+      "title": "multi_8bit",
+      "source_case_sha256": "237faa39cbc99187caacde1afc0151be9b62f2811d137bf5e324ba0445129f18",
+      "scope_ru": "Полный перебор unsigned 8×8 умножителя; интерфейсная заготовка не содержит clk, поэтому контракт комбинационный.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Signedness однозначна по описанию без sign extension; итерации shift/add описывают алгоритм, но интерфейс не задаёт тактовый протокол."
+      ],
+      "coverage_ru": [
+        "Все 65 536 пар входов",
+        "Проверяется вся 16-битная ширина product"
+      ],
+      "supplemental": "tests/RTLLM-GEN-016.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-017": {
+      "title": "signed_mul_8x8_fixed_latency",
+      "source_case_sha256": "ed5681cae0e728f6ab6f48f3f7f4849373e3c7b08015c5a0492147bfab192da9",
+      "scope_ru": "Реализуй синтезируемый знаковый умножитель 8x8 с фиксированной задержкой. Сохрани модуль multi_booth_8bit и его существующие порты. Имя сохранено только для совместимости. Алгоритм умножения не ограничен; оператор * разрешён. Требования использовать Booth или Radix-4 нет.\na[7:0] и b[7:0] — знаковые числа в дополнительном коде от -128 до127. p[15:0] — полное знаковое произведение в дополнительном коде, без усечения.\nreset — асинхронный активный высокий сброс. Пока reset=1, p=0 и rdy=0. Незавершённая операция отменяется. До первого сброса состояние не определено.\nПервый положительный фронт clk после снятия reset называется E0. Только на E0 модуль принимает a и b. Входы установлены перед E0. Изменения входов после E0 не влияют на эту операцию.\nПосле E0,E1,E2,E3 выходы сохраняют p=0,rdy=0. После E4 выход p содержит произведение принятых операндов, rdy=1.\nПосле завершения p и rdy сохраняются до следующего reset. Новая операция начинается только после нового сброса; отдельного start нет. Между фронтами выходы не меняются, кроме асинхронного сброса.\nПроверки относятся к известным двоичным входам 0/1. Физическая метастабильность и нарушения setup/hold не моделируются. Снятие reset выполняется вне положительного фронта clk.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный тест не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Полный перебор входных пар и проверки протокола/сброса."
+      ],
+      "supplemental": "tests/RTLLM-GEN-017.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "e9d66424ccc03d293f4f0fc0b915d4e004a2d37b9a2c996542b7b0c5f831bb7b",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-018": {
+      "title": "multi_pipe_4bit",
+      "source_case_sha256": "b97649a0fef09e3b9760b9a622ec605787265c53cf1092e57b8d3ccdf71e4368",
+      "scope_ru": "Два уровня регистров, unsigned 4×4, полный поток всех 256 пар.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Два уровня регистров, unsigned 4×4, полный поток всех 256 пар."
+      ],
+      "supplemental": "tests/RTLLM-GEN-018.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "dc690e5626dc8e04b8d4921bbddaaad165086265ba72c15b36af89df813a8b70",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-019": {
+      "title": "multi_pipe_8bit",
+      "source_case_sha256": "9dac4ce9a0bd4b146978fe7d8b7327154b2ec156c373adea9e718fac38738c18",
+      "scope_ru": "Очередь принятых unsigned 8×8 операций по mul_en_in/mul_en_out; точная задержка не фиксируется, прогресс в пределах 32 тактов.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Очередь принятых unsigned 8×8 операций по mul_en_in/mul_en_out; точная задержка не фиксируется, прогресс в пределах 32 тактов."
+      ],
+      "supplemental": "tests/RTLLM-GEN-019.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "097c8beb94178c8f027b625ba333e216870a392a9bdaa70a3f37114789d716f4",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-020": {
+      "title": "fixed_point_adder",
+      "source_case_sha256": "eed4712fe375a6947ece7a901c931b831ac140e70f15e2b0726570505b2406c4",
+      "scope_ru": "Сохрани параметры N=32, Q=15 и существующие порты. Допустимы 2 <= N <= 32 и 0 <= Q <= N-2.\nОперанды и результат используют знако-модульный формат. Бит N-1 задаёт знак: 0 положительный, 1 отрицательный. Остальные N-1 бит содержат модуль.\nЧисловое значение равно (-1)^sign * magnitude * 2^(-Q). Обе входные кодировки нуля означают ноль.\nВычисли точный результат операции. Если его модуль превышает M=2^(N-1)-1 в единицах младшего бита, выполни насыщение до +M или -M с сохранением знака результата.\nВыходной ноль всегда имеет все биты 0. Обработка комбинационная. Защёлки и зависимости от предыдущих входов запрещены.\nВходы и выход имеют одинаковое Q. Дополнительные сдвиги, масштабирование и округление не требуются.\nПараметры определяют разрядность портов и вычислений. Приёмка проверяет значения параметров, отличные от значений по умолчанию.\nОперация: математическое сложение a+b. Например, при N=8,Q=0: -5+3=-2; 127+1=127 после насыщения; -127+(-1)=-127 после насыщения.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный набор тестов не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Нормативный адаптированный контракт, целевые отрицательные контроли."
+      ],
+      "supplemental": "tests/RTLLM-GEN-020.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "ec8c8c9e9de53def7fa3b0d2be5a7ebf759f33f73e109e07425001fe628450b1",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-021": {
+      "title": "fixed_point_substractor",
+      "source_case_sha256": "a7c322854d6465acee90238329383fc32364d05207e5adec0f8c72e9f8ddee2e",
+      "scope_ru": "Сохрани параметры N=32, Q=15 и существующие порты. Допустимы 2 <= N <= 32 и 0 <= Q <= N-2.\nОперанды и результат используют знако-модульный формат. Бит N-1 задаёт знак: 0 положительный, 1 отрицательный. Остальные N-1 бит содержат модуль.\nЧисловое значение равно (-1)^sign * magnitude * 2^(-Q). Обе входные кодировки нуля означают ноль.\nВычисли точный результат операции. Если его модуль превышает M=2^(N-1)-1 в единицах младшего бита, выполни насыщение до +M или -M с сохранением знака результата.\nВыходной ноль всегда имеет все биты 0. Обработка комбинационная. Защёлки и зависимости от предыдущих входов запрещены.\nВходы и выход имеют одинаковое Q. Дополнительные сдвиги, масштабирование и округление не требуются.\nПараметры определяют разрядность портов и вычислений. Приёмка проверяет значения параметров, отличные от значений по умолчанию.\nОперация: математическое вычитание a-b. Знак результата определяется разностью, а не знаками входов. Например, при N=8,Q=0: 2-5=-3; -2-(-5)=3; 5-(-3)=8; -127-1=-127 после насыщения.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный набор тестов не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Нормативный адаптированный контракт, целевые отрицательные контроли."
+      ],
+      "supplemental": "tests/RTLLM-GEN-021.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "5a58aa8aa07f6cf9a62e1fe4c6bba6880b2eba9f6d795f9e64118d40b5ea427d",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-022": {
+      "title": "float_multi",
+      "source_case_sha256": "f1bff58f40eba9ff1ae61e93e58de0797768dde66c084eba0f4dc4ff974a41db",
+      "scope_ru": "Реализуй синтезируемый умножитель float_multi с существующими портами clk,rst,a[31:0],b[31:0],z[31:0].\nВходы и выход используют binary32: знак [31], поле порядка [30:23], дробь [22:0]. Поддерживаются нормальные и субнормальные числа, знаковые нули, бесконечности и NaN.\nРезультат конечного умножения округляется к ближайшему представимому значению. При равном расстоянии выбирается значение с чётным младшим битом значащей части (round-to-nearest, ties-to-even).\nСубнормальные входы и результаты сохраняются; принудительное обнуление субнормальных чисел запрещено. Слишком малое произведение округляется к субнормальному числу или нулю. При переполнении после округления результатом становится бесконечность соответствующего знака.\nЕсли любой вход — NaN либо выполняется умножение нуля на бесконечность, результат равен 32'h7FC00000 независимо от payload и знака входного NaN. Флаги исключений отсутствуют.\nВо всех остальных случаях знак результата равен a[31] XOR b[31], включая нулевой результат.\nrst — асинхронный активный высокий сброс. Пока rst=1, z=0, принятая операция отменяется и последовательность операций начинается заново.\nПервый положительный фронт после снятия сброса называется E0. Модуль принимает входы на E0,E8,E16 и далее. Результаты появляются после E7,E15,E23 соответственно. Выход сохраняет последнее значение между выдачами; после сброса и до первой выдачи он равен 0.\nВходы должны быть установлены перед фронтом приёма. Их изменения на остальных фронтах не влияют на принятую операцию. Внутренняя архитектура свободная; временной контракт обязателен.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный набор тестов не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Нормативный адаптированный контракт, целевые отрицательные контроли."
+      ],
+      "supplemental": "tests/RTLLM-GEN-022.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "ba48c1c7733987f8f8c9d739a83eb1bae1f91a5385f2df63922ccae3d33eefae",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-023": {
+      "title": "sub_64bit",
+      "source_case_sha256": "c780703ff9d79dae415db2b7ba74899618d764b3ccab1eb90a895a8d35e9750b",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Проверяет модульность результата и signed overflow формулой расширенного 65-битного вычитания.",
+        "Векторы включают обе границы диапазона и случайные пары."
+      ],
+      "supplemental": "tests/RTLLM-GEN-023.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-024": {
+      "title": "counter_12",
+      "source_case_sha256": "770cd2ccf8aa201f8d3365e10caed34ebf06bbdab1be001a1e630566cbbd4bb3",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Проверяет активный-low сброс на фронте, паузу, возобновление и три полных оборота 0..11."
+      ],
+      "supplemental": "tests/RTLLM-GEN-024.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-025": {
+      "title": "JC_counter",
+      "source_case_sha256": "e8f2d3cc489c9a2c20f56a8f84738519c2014ad143693f7c9b0149a6894d068e",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Проверяет точную рекуррентную формулу prompt на 260 тактах, включая более двух циклов состояния."
+      ],
+      "supplemental": "tests/RTLLM-GEN-025.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-026": {
+      "title": "ring_counter",
+      "source_case_sha256": "9e4bf7d81b7cdf222470be512e4c339038314366c06e2eef80e1d302797ece38",
+      "scope_ru": "Оставлен штатный evaluator корпуса; самостоятельный TB здесь не подменяет его контракт.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Для 026 сохранён существующий подробный testbench.",
+        "Для 029 применим только отдельно уточнённый контракт, уже заданный в corpus prompt."
+      ],
+      "supplemental": null,
+      "coverage_status": "retained_repaired",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-027": {
+      "title": "up_down_counter",
+      "source_case_sha256": "730ee37d8a421544d75c8efa4160ca1978ad887569e921d79c6d33af9108a061",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Проверяет синхронный reset, unsigned wrap 0→65535 и 65535→0, затем переходы в обоих направлениях."
+      ],
+      "supplemental": "tests/RTLLM-GEN-027.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-028": {
+      "title": "fsm",
+      "source_case_sha256": "81d885fb7a772be184b5fb82959f4531bcdf09f9a182f6268ff9c18126dd209c",
+      "scope_ru": "Реализуй Mealy-детектор последовательности 10011 с существующими портами IN,MATCH,CLK,RST.\nВход IN принимается только на положительном фронте CLK. Только этот фронт меняет историю принятых битов.\nRST — асинхронный активный высокий сброс. Пока RST=1, история очищена и MATCH=0.\nMATCH — комбинационный выход. Вне сброса он равен 1 тогда и только тогда, когда последние четыре принятых бита равны 1001 и текущий IN=1. До приёма четырёх бит совпадения нет.\nИзменение IN между фронтами может менять MATCH, но не меняет историю. Приёмка проверяет MATCH после установления IN перед положительным фронтом. Удержание MATCH после фронта не требуется.\nПерекрытия обязательны. Для входных битов 100110011 перед соответствующими фронтами MATCH равен 000010001. После совпадения история сохраняет возможность перекрывающегося распознавания.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный набор тестов не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Нормативный адаптированный контракт, целевые отрицательные контроли."
+      ],
+      "supplemental": "tests/RTLLM-GEN-028.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "300a4e5b0ad8c71cdbcc768af39da163c4b1384e90378c933d9bc5bad722301b",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-029": {
+      "title": "asyn_fifo",
+      "source_case_sha256": "c9774c3ce69579888e2665391e5eeda34a64bb3a188056176e66cd5eae839e8c",
+      "scope_ru": "Оставлен штатный evaluator корпуса; самостоятельный TB здесь не подменяет его контракт.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Для 026 сохранён существующий подробный testbench.",
+        "Для 029 применим только отдельно уточнённый контракт, уже заданный в corpus prompt."
+      ],
+      "supplemental": null,
+      "coverage_status": "retained_repaired",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "two_stage_cdc"
+    },
+    "RTLLM-GEN-030": {
+      "title": "LIFObuffer",
+      "source_case_sha256": "de5da80659a93b1573d1ee96198b6f5ec1cf655ecf88ad59209dcab6fbcfe8ee",
+      "scope_ru": "Стек четыре слова; reset при EN=1, блокировка EN=0, порядок pop и флаги после операций.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Стек четыре слова; reset при EN=1, блокировка EN=0, порядок pop и флаги после операций."
+      ],
+      "supplemental": "tests/RTLLM-GEN-030.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "81211277d70d05fbd83a78c2b73aa5d9254f318772e69d6b54ec5c5744ebc7c1",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-031": {
+      "title": "barrel_shifter",
+      "source_case_sha256": "dc8871279bb296663eac51f3bc1cacd93d3f98b9bcb6322cc0e15fe49e976b22",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Полный перебор 256 входов × 8 сдвигов = 2048 комбинаций.",
+        "Основано на infrastructure/barrel_exhaustive_tb.sv; top заменён на vai_contract_tb, успешный маркер унифицирован."
+      ],
+      "supplemental": "tests/RTLLM-GEN-031.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-032": {
+      "title": "LFSR",
+      "source_case_sha256": "587b264ae8eb0c97d48ceba567d98ca2510aea9e46e6678af2cbec9ecb8138f3",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Проверяет инвертированный XOR out[3]/out[2], сдвиг влево и сброс в ноль на двух участках последовательности."
+      ],
+      "supplemental": "tests/RTLLM-GEN-032.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-033": {
+      "title": "right_shifter",
+      "source_case_sha256": "5e50899dc5ce5d9ccd6db0bfee848162e3e2c9c00be2083adc3cc6c1638d556c",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Перенесён corrected-testbench-staging/testbench.v: проверка initial=0, 8 единиц, 8 нулей и 128 детерминированных битов (144 фронта).",
+        "Этот профиль ловит постоянное q<=8'hEA."
+      ],
+      "supplemental": "tests/RTLLM-GEN-033.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-034": {
+      "title": "freq_div",
+      "source_case_sha256": "2efddcb62015fbd035b8cc8c6d2d8f97d162eb4139265578c0742a3acb07a7d2",
+      "scope_ru": "Контракт исходного prompt; проверка дополнена независимыми векторами.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Prompt называет вход 100 MHz и выходы 50/10/1 MHz, а формула реализации задаёт деление на 2/10/100; абсолютные MHz следуют только при ровно 100 MHz на входе."
+      ],
+      "coverage_ru": [
+        "Сверяет буквальную реализацию: выходы toggled каждые 1/5/50 входных фронтов и тем самым имеют периоды 2/10/100.",
+        "Проверяет 1000 фронтов; для физических MHz требуется вход ровно 100 MHz."
+      ],
+      "supplemental": "tests/RTLLM-GEN-034.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-035": {
+      "title": "freq_divbyeven",
+      "source_case_sha256": "ae4f50b94dffd6b18a1f6c7b1629ae49cb6d08e89c510d8274ed6d8113275fcb",
+      "scope_ru": "Параметр NUM_DIV чётный, от 2 до 32; rst_n асинхронный; переключение через NUM_DIV/2 положительных фронтов.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "async reset",
+        "NUM_DIV=2/6/32 toggle cadence",
+        "output remains stable between toggle boundaries"
+      ],
+      "supplemental": "tests/RTLLM-GEN-035.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "upstream_fail_is_qualified": true
+    },
+    "RTLLM-GEN-036": {
+      "title": "freq_divbyfrac",
+      "source_case_sha256": "a2df95ea6103bb58fc09fbcbdb3371b874d1f336c0195fc1909dbede8e85c132",
+      "scope_ru": "Период семь половин входного такта; high=3, low=4. Фаза первого импульса не фиксируется.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Период семь половин входного такта; high=3, low=4. Фаза первого импульса не фиксируется."
+      ],
+      "supplemental": "tests/RTLLM-GEN-036.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "32e01c9ba6f04fff79e3c9aac0e01cc6e9efb617d45010befe45b45a97b1e2eb",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-037": {
+      "title": "freq_divbyodd",
+      "source_case_sha256": "a91664b464917e542ba458bb1832d84f552a761af4fab58a31a551e46a8d44b3",
+      "scope_ru": "NUM_DIV по умолчанию 5, проверки 3/5/7; период и уровни с учётом обоих фронтов; reset=1 на выходах.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "NUM_DIV по умолчанию 5, проверки 3/5/7; период и уровни с учётом обоих фронтов; reset=1 на выходах."
+      ],
+      "supplemental": "tests/RTLLM-GEN-037.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "a6ab97d4921f7992389636a56d530c3908dac5df8082b40588cb02ca7271e5e6",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-038": {
+      "title": "calendar",
+      "source_case_sha256": "2fcda7ac05939a76fba8b79cac106a79ee03c67bc0ec74835e71fd2aea2a0a5e",
+      "scope_ru": "Календарь: async active-high reset; секунды 0..59, минуты 0..59, часы 0..23; каскадный перенос по старым значениям.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "reset",
+        "секундный перенос",
+        "минутный перенос",
+        "суточный rollover"
+      ],
+      "supplemental": "tests/RTLLM-GEN-038.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-039": {
+      "title": "edge_detect",
+      "source_case_sha256": "f09c89671d4915f336e045f5232f266d8875164403979be66445d47874de82a9",
+      "scope_ru": "rise/down однотактные импульсы по изменению a на posedge; async-low reset очищает историю и выходы.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "rise",
+        "down",
+        "stable input",
+        "reset"
+      ],
+      "supplemental": "tests/RTLLM-GEN-039.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-040": {
+      "title": "pulse_detect",
+      "source_case_sha256": "bf177f211bbf70c2693b281c7df4b129044c79019a31fcc6ed957ef4ccbbb0f9",
+      "scope_ru": "Зарегистрированная детекция 010 на фронте; проверка после NBA, перекрытия и reset. Старый TB остаётся диагностикой.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Зарегистрированная детекция 010 на фронте; проверка после NBA, перекрытия и reset. Старый TB остаётся диагностикой."
+      ],
+      "supplemental": "tests/RTLLM-GEN-040.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "69544d887a49c7f08ec94cd504a2458e9cbb5f7d8e98b4c22032e6bdec0c6842",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-041": {
+      "title": "synchronizer",
+      "source_case_sha256": "276084a2ff3d665d61c502e8d47a4452c1a9cac62624e15b40815f7fbc56e217",
+      "scope_ru": "Данные захватываются в clk_a; enable проходит ровно две clk_b DFF; dataout захватывает data_reg, когда en_clap_two=1.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "данные clk_a",
+        "две стадии enable clk_b",
+        "удержание dataout",
+        "сбросы arstn/brstn"
+      ],
+      "supplemental": "tests/RTLLM-GEN-041.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "two_stage_cdc"
+    },
+    "RTLLM-GEN-042": {
+      "title": "traffic_light",
+      "source_case_sha256": "ce4d4e1a790873392b77235d9457c95a30408afdcef490e68cd9c35f7e1474d0",
+      "scope_ru": "Реализуй синтезируемый traffic_light с существующими портами. pass_request означает запрос пешехода на сокращение зелёной фазы.\nПорядок фаз: красный -> зелёный -> жёлтый -> красный. Без запроса длительности: красный 10 тактов, зелёный 60, жёлтый 5.\nrst_n — асинхронный активный низкий сброс. Пока rst_n=0, red=1,yellow=0,green=0,clock=10. Первое изменение после снятия сброса происходит на положительном фронте clk.\nclock — число оставшихся тактов текущей фазы. На каждом положительном фронте сначала проверяется clock=1: в этом случае включается следующий цвет и загружается его полная длительность. Такт с clock=0 отсутствует.\nИначе, если горит зелёный, pass_request=1 и clock>10, следующий clock равен 10. Во всех остальных случаях clock уменьшается на 1.\nЗапрос при остатке не более 10 не меняет обычный обратный отсчёт. На красном и жёлтом запрос игнорируется. Удержание запроса не продлевает фазу: 12->10->9->8; при остатке 7 запрос даёт 7->6.\nПосле сброса и во время работы активен ровно один цвет. Между фронтами выходы сохраняются, кроме асинхронного сброса. Кодирование состояний свободное; обязательной idle-фазы нет.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный набор тестов не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Нормативный адаптированный контракт, целевые отрицательные контроли."
+      ],
+      "supplemental": "tests/RTLLM-GEN-042.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "4140b7a520eac60f42a71283e605d3c1baa1060266e58e6f0398bd115343f1e1",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-043": {
+      "title": "width_8to16",
+      "source_case_sha256": "15bb26883853f88581fea623a75a71cba272700a6aed47350469f871da29a72d",
+      "scope_ru": "Реализуй синтезируемый преобразователь width_8to16 с существующими портами clk,rst_n,valid_in,data_in[7:0],valid_out,data_out[15:0].\nrst_n — асинхронный активный низкий сброс. Пока rst_n=0, valid_out=0,data_out=0. Сохранённый первый байт и ожидающий выдачи результат удаляются. До первого сброса состояние не определено.\nНа каждом положительном фронте clk при valid_in=1 принимается один data_in. При valid_in=0 значение data_in игнорируется.\nПринятые байты объединяются последовательными неперекрывающимися парами. Первый байт занимает data_out[15:8], второй — data_out[7:0]. Пауза между байтами не ограничена; первый байт сохраняется до второго или сброса.\nЕсли второй байт принят на Ek, результат появляется после Ek+1. На этом фронте valid_out=1 ровно на один такт. Выдача на Ek или Ek+2 недопустима.\nНа остальных фронтах valid_out=0. data_out сохраняет последнее выданное слово до следующей выдачи или сброса.\nНа фронте выдачи модуль также принимает новый входной байт, если valid_in=1. Пропуски байтов и обязательные пустые такты запрещены. При непрерывном потоке 12,A5,34,BC на E0..E3: после E2 выдаётся 12A5, после E4 — 34BC.\nПри сбросе незавершённая пара и ещё не выданное слово отменяются. После снятия сброса следующий принятый байт считается первым байтом новой пары.\nМежду фронтами выходы не меняются, кроме асинхронного сброса. Проверки используют известные входы 0/1 без физических нарушений setup/hold. Снятие rst_n выполняется вне положительного фронта clk.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный тест не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Полный перебор входных пар и проверки протокола/сброса."
+      ],
+      "supplemental": "tests/RTLLM-GEN-043.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "99b2f4679f718ce590601e024893427c7d6d135ea9f84d382edcca5a519fbce6"
+    },
+    "RTLLM-GEN-044": {
+      "title": "alu",
+      "source_case_sha256": "de8b656c62a67bef403ea1e701e014779595ca7112eccbfa35bde4fc96a757e0",
+      "scope_ru": "Реализуй комбинационную 32-битную ALU с существующими портами. Сохрани коды операций:\nADD=6'h20, ADDU=6'h21, SUB=6'h22, SUBU=6'h23, AND=6'h24, OR=6'h25, XOR=6'h26, NOR=6'h27, SLT=6'h2A, SLTU=6'h2B,\nSLL=6'h00, SRL=6'h02, SRA=6'h03, SLLV=6'h04, SRLV=6'h06, SRAV=6'h07, LUI=6'h0F.\nADD/ADDU возвращают младшие 32 бита a+b. SUB/SUBU возвращают младшие 32 бита a-b. AND/OR/XOR/NOR выполняются побитно.\nSLT сравнивает a и b как знаковые 32-битные числа в дополнительном коде. SLTU использует беззнаковое сравнение. Их r равен 32'd0 или 32'd1.\nSLL/SRL/SRA сдвигают b на беззнаковое число позиций, заданное всем a. SLLV/SRLV/SRAV используют a[4:0]. Логические сдвиги заполняют биты нулями, арифметический правый — знаком b[31].\nПри величине сдвига >=32 логические сдвиги дают 0, арифметический правый даёт 32 копии b[31]. LUI возвращает {a[15:0],16'b0}.\nzero=(r==0), negative=r[31] для всех операций. Для SLT/SLTU flag равен результату сравнения; для остальных flag=0.\nДля ADD/ADDU carry равен биту 32 беззнаковой 33-битной суммы. Для SUB/SUBU carry=1 тогда и только тогда, когда беззнаковое a>=b (заём отсутствует). Для остальных carry=0.\noverflow показывает знаковое переполнение только для ADD и SUB. Для остальных операций, включая ADDU/SUBU, overflow=0.\nДля неизвестного кода r=0,zero=1,negative=carry=overflow=flag=0. Значения X/Z, защёлки и зависимости от прошлых входов запрещены. Это контракт конкретной ALU, а не обещание полной совместимости с MIPS ISA.",
+      "ambiguities_ru": [],
+      "limitations_ru": [
+        "Конечный набор тестов не является формальным доказательством."
+      ],
+      "coverage_ru": [
+        "Нормативный адаптированный контракт, целевые отрицательные контроли."
+      ],
+      "supplemental": "tests/RTLLM-GEN-044.sv",
+      "coverage_status": "qualified_contract",
+      "contract_status": "explicit_adapted_contract",
+      "synthesis": "required",
+      "structure": "not_applicable",
+      "unresolved_requirements_ru": [],
+      "upstream_authority": "diagnostic_only",
+      "prompt_sha256": "590522790669c5d6e05094063e0ebdc5bf49fd84a678c8a447833d165daacd0c",
+      "qualification_required": true,
+      "admission_rationale_ru": "Решение определяется независимой проверкой явного текста задания. Исходный TB сохранён как диагностика; неизвестные требования не скрывают доказанный отказ."
+    },
+    "RTLLM-GEN-045": {
+      "title": "clkgenerator",
+      "source_case_sha256": "eb63d1e75f40e9dc1420a9fb77a70cc37e1d10475547e189a5248914a4dc317e",
+      "scope_ru": "Нет необходимости в отдельном тесте генератора: точный поведенческий контракт уже задан и существующую проверку можно сохранить.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "Сохранить имеющиеся PERIOD cases 2/6/10/14"
+      ],
+      "supplemental": null,
+      "coverage_status": "retained_repaired",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "not_applicable",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-046": {
+      "title": "instr_reg",
+      "source_case_sha256": "b1f99811b84cc3c9f8797163dd6df208799b52db4273e2c925223be1f020b291",
+      "scope_ru": "Синхронный active-low rst на posedge; fetch=01 загружает ins_p1, fetch=10 загружает ins_p2; остальные значения удерживают регистры.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "сброс",
+        "оба fetch пути",
+        "удержание при fetch 00 и 11"
+      ],
+      "supplemental": "tests/RTLLM-GEN-046.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-047": {
+      "title": "pe",
+      "source_case_sha256": "10e0746dca23907dac878a02c73b9b8e15f079b52ecae987495703de16c918d5",
+      "scope_ru": "Асинхронный active-high reset; на каждом posedge добавить младшие 32 бита произведения a*b к 32-битному c.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "reset",
+        "accumulate",
+        "32-bit wraparound"
+      ],
+      "supplemental": "tests/RTLLM-GEN-047.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-048": {
+      "title": "ROM",
+      "source_case_sha256": "1e105fb4ecfe177d356241ce289d67ce5763cdb28521dcdbf4ad6d8cfafeaee8",
+      "scope_ru": "ROM 256x16 с синхронно неизвестным содержимым по умолчанию; обязательные константы addr 0..3, асинхронное чтение.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "четыре указанных адреса",
+        "чтение адреса обновляется без фронта clk"
+      ],
+      "supplemental": "tests/RTLLM-GEN-048.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-049": {
+      "title": "signal_generator",
+      "source_case_sha256": "80632e0b6c59bbd2bf9bfb9d47e568c242f278dddb122de815c5963669f17d4e",
+      "scope_ru": "Треугольный wave 0..31 с удержанием крайнего значения дополнительный такт при смене направления.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "reset",
+        "ascending sequence",
+        "top hold and descending sequence",
+        "bottom hold"
+      ],
+      "supplemental": "tests/RTLLM-GEN-049.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    },
+    "RTLLM-GEN-050": {
+      "title": "square_wave",
+      "source_case_sha256": "51b0e3895c13866a91c291b20fcfd4264a7eb93a8acef1df630a029ccf27367e",
+      "scope_ru": "Проверить сохранённый контракт: count=0,wave_out=0; freq>=1; на count=freq-1 инвертировать выход.",
+      "ambiguities_ru": [],
+      "limitations_ru": [],
+      "coverage_ru": [
+        "freq=1,3",
+        "динамическое изменение freq",
+        "8-bit counter wrap rule"
+      ],
+      "supplemental": "tests/RTLLM-GEN-050.sv",
+      "coverage_status": "supplemented",
+      "contract_status": "explicit_tested_domain",
+      "synthesis": "required",
+      "structure": "not_applicable"
+    }
+  },
+  "pass_scope": "tested explicit domain plus synthesis and declared structural checks; not a general proof",
+  "parent_manifest_sha256": "8a5e5b51b801dd6eba125f76ddb4e39fe4745e1a859c64c665b17ad97642ce4d"
+}

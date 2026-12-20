@@ -1,0 +1,114 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/RISC-V/RAM",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "a3bf09a92c659ede1d5c4a417af1e232da4852dacc497da221db1f3d6eaa285c",
+      "makefile": "8a677c7bbba6639ddb351c24eeed4bf6efefeb142125f75c0af150cba9495535",
+      "testbench.v": "7bf2b2180c7a48d39d868cc6219b0bd54e30cb3a57f189f37a12a428ec5f6cd9",
+      "verified_RAM.v": "ddaa3c540dadc1c1d2b6982d7b306e805be5e41c01a3b43ce7038c4aba98333e"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_RAM",
+    "public_top": "RAM",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": {
+    "id": "RTLLM-GEN-003",
+    "title": "Синхронная память 8 на 6 бит",
+    "source_directory": "Miscellaneous/RISC-V/RAM",
+    "source_commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "task_type": "spec_to_rtl",
+    "track": "rtllm_adapted_generation",
+    "status": "proposed_not_imported_not_qualified",
+    "contract_proposal": {
+      "module": "RAM",
+      "ports": {
+        "clk": 1,
+        "rst_n": 1,
+        "write_en": 1,
+        "write_addr": 8,
+        "write_data": 6,
+        "read_en": 1,
+        "read_addr": 8,
+        "read_data": 6
+      },
+      "address_domain": "8-bit address ports, legal addresses 0..7 only; no hidden tests at 8..255",
+      "behavior": "Independent read/write on posedge. Read returns stored value after edge. Same-address read/write returns pre-write data. read_en=0 clears read_data to zero.",
+      "reset": "asynchronous active low; clears all 8 logical locations and read_data; priority over enables; startup before reset unspecified",
+      "parameters": "no parameter-variation requirement"
+    },
+    "hidden_check_plan": [
+      "interface and legal-address domain",
+      "reset clears every logical address",
+      "all 64 values across all 8 addresses",
+      "write/read enable independence",
+      "simultaneous different-address access",
+      "same-address read-before-write",
+      "read_en=0 zero output",
+      "reset during access and between edges",
+      "fixed seeded mixed stream with independent array model"
+    ],
+    "qualification_mutants": [
+      "read address stuck at zero",
+      "write enable ignored",
+      "write-first collision",
+      "read_data held while read_en=0",
+      "reset clears only address zero",
+      "drop high data bit"
+    ],
+    "visible_spec_clarifications": [
+      "Описание расходится в размерах: 8x6, формула 2**WIDTH, DEPTH как ширина элемента. Эталон объявляет массив [7:0] RAM[11:0], но очищает 0..7.",
+      "Предлагаемый видимый контракт фиксирует только 8 слов по 6 бит и исходные 8-битные адресные порты.",
+      "Правило коллизии, неактивного чтения и сброса должно быть явно видно агенту.",
+      "Эталон verified_RAM сохраняется как источник. Wrapper и возможная новая эталонная модель хранятся отдельно."
+    ],
+    "source_files": {
+      "Miscellaneous/RISC-V/RAM/design_description.txt": {
+        "sha256": "a3bf09a92c659ede1d5c4a417af1e232da4852dacc497da221db1f3d6eaa285c",
+        "bytes": 2201,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/RISC-V/RAM/design_description.txt"
+      },
+      "Miscellaneous/RISC-V/RAM/makefile": {
+        "sha256": "8a677c7bbba6639ddb351c24eeed4bf6efefeb142125f75c0af150cba9495535",
+        "bytes": 294,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/RISC-V/RAM/makefile"
+      },
+      "Miscellaneous/RISC-V/RAM/testbench.v": {
+        "sha256": "7bf2b2180c7a48d39d868cc6219b0bd54e30cb3a57f189f37a12a428ec5f6cd9",
+        "bytes": 2166,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/RISC-V/RAM/testbench.v"
+      },
+      "Miscellaneous/RISC-V/RAM/verified_RAM.v": {
+        "sha256": "ddaa3c540dadc1c1d2b6982d7b306e805be5e41c01a3b43ce7038c4aba98333e",
+        "bytes": 757,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/RISC-V/RAM/verified_RAM.v"
+      }
+    },
+    "agent_receives": [
+      "normalized task with full observable contract",
+      "interface-only RTL stub",
+      "fixed filelist",
+      "standard compiler/simulator/synthesis tools"
+    ],
+    "agent_excluded": [
+      "upstream reference RTL",
+      "upstream testbench",
+      "hidden testbench",
+      "oracle models",
+      "mutation variants",
+      "other trials",
+      "upstream generated answers"
+    ],
+    "qualification_status": "not_run"
+  },
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

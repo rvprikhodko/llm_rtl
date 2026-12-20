@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/RISC-V/instr_reg",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "5d85fc993aaf861ab08f8b1561d7e1532326e9e9072bd1348521bfa0960b48de",
+      "makefile": "3f60afd284c55bb7d352473267fdbdbe7e2bf0115c69d0a033c419980daffeff",
+      "testbench.v": "5dd4f4bf5f62f828433a00ce7d48929221a8fd5736c5e47ff7f2d9db7ab94331",
+      "verified_instr_reg.v": "164a6818f62494be71793d1b31e8ecc4670e04dd1bef4a4b8344b2c57553dddc"
+    }
+  },
+  "adaptation": {
+    "original_top": "instr_reg",
+    "public_top": "instr_reg",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

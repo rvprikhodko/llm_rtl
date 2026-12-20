@@ -16,6 +16,8 @@
 
 Разделы 7–9 описывают ручной запуск одной модели. Для долгого прогона всех четырёх моделей подряд используйте раздел 11.
 
+Если обучение завершено, перейдите к [генерации и функциональной проверке на RTLLM](rtllm_stage3.md). Все 50 задач поставляются с проектом в [benchmarks/rtllm](../benchmarks/rtllm/README.md).
+
 ## 1. Проверка Docker и GPU
 
 Убедитесь, что Docker Desktop запущен и контейнеры видят видеокарту:
@@ -39,7 +41,6 @@ powershell -ExecutionPolicy Bypass -File scripts\env_check.ps1 -DockerGpuTest > 
 cd E:\
 git clone https://github.com/rvprikhodko/llm_rtl.git
 cd llm_rtl
-git clone https://hub.mos.ru/nltoverilog/vai-experiments-rtllm.git
 mkdir dataset
 curl.exe -L -o dataset\Resyn27k.json https://raw.githubusercontent.com/hkust-zhiyao/RTL-Coder/main/dataset/Resyn27k.json
 (Get-FileHash dataset\Resyn27k.json -Algorithm SHA256).Hash
@@ -87,8 +88,8 @@ docker compose run --rm llm python -c "from transformers import AutoModelForCaus
 пересобрать с iverilog, и обучать модели следует только на этом результате:
 
 ```powershell
-docker compose run --rm llm python scripts/analyze_dataset.py dataset/Resyn27k.json --out dataset/analysis --rtllm vai-experiments-rtllm/datasets/trusted/rtllm-882030d9e61b7787/cases --iverilog --workers 32
-docker compose run --rm llm python scripts/filter_dataset.py dataset/Resyn27k.json --out dataset/filtered --rtllm vai-experiments-rtllm/datasets/trusted/rtllm-882030d9e61b7787/cases --iverilog --workers 32
+docker compose run --rm llm python scripts/analyze_dataset.py dataset/Resyn27k.json --out dataset/analysis --rtllm benchmarks/rtllm/cases --iverilog --workers 32
+docker compose run --rm llm python scripts/filter_dataset.py dataset/Resyn27k.json --out dataset/filtered --rtllm benchmarks/rtllm/cases --iverilog --workers 32
 ```
 
 Без iverilog осталось 23 366 записей. С проверкой их станет меньше на число некомпилирующихся эталонов.

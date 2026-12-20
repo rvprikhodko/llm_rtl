@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Adder/adder_16bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "6a8e0c8e21e5b050cea03be7ad433027349695a51b6162a65a95b718436bf9f5",
+      "makefile": "84d7ae041f7568813e06a4847b6f6fda064c2a4f32b76ac213e9603fb766f9b0",
+      "testbench.v": "5be2dc776570bcb1148ad08ff17612ecd198046eae3f8a45680be2701c478f39",
+      "verified_adder_16bit.v": "3ee85639497d6a85eeec48faea60a5aa47fc6bdeaa48066fb135602f11d92275"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_adder_16bit",
+    "public_top": "adder_16bit",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

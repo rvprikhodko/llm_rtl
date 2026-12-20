@@ -1,0 +1,27 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/calendar",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "9f4d90cde753dc658801a7f6e1ac9f773ebd284d7e1f2b507a3ba7b84f17d6a3",
+      "makefile": "e549a36faa3636040ca7dd45e3679d9145055d63e56297a8b816cd768fc8e24f",
+      "reference.txt": "3f0fd2eb09f451ed784ec2f56c228be36190b4051abab01b121cf42bf70ca821",
+      "testbench.v": "50f9797c93eadd11cd73c8caa64c0c01e78b743e1d62f8f1ea653192a3c37535",
+      "verified_calendar.v": "aa9a3069521b019f973c9c8fdc8fe166ef2e1cbc5d03b29f253e88cb6fe3e7a9"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_calendar",
+    "public_top": "calendar",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

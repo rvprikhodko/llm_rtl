@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/pulse_detect",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "cdc350928bd3af1c4849fb1c04382096164236ffbdc979420628715bb1727c5a",
+      "makefile": "ba7be024574c4cea96bb1f01f5561c5dcf4519bee14459611786b64a67aca260",
+      "testbench.v": "747cba291a0151428565d6418e228c62fa7265b93da146d412e179e67acf8b13",
+      "verified_pulse_detect.v": "6f131f4e47a60986b4dc3c7f9f42f75b82c10ddbc188f9e7b3d2d3ffeb48beda"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_pulse_detect",
+    "public_top": "pulse_detect",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

@@ -1,0 +1,102 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Adder/adder_bcd",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "b38196c578dd6285cb2fefbd693b63098509818f5c9d206481b70fdbe13c8c36",
+      "makefile": "d0cb8f2e18976011ca06ecd8dfa1764860754c42d49877a731db73039db0f559",
+      "testbench.v": "05c80fdf3f9660c5bcfc35f24dd73f46cb40b3be506589bc8747db4703f70323",
+      "verified_adder_bcd.v": "7bc3695726c0dc21f88fb6752e092dfb781eee82974af1e1f5e371986fd8c779"
+    }
+  },
+  "adaptation": {
+    "original_top": "adder_bcd",
+    "public_top": "adder_bcd",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": {
+    "id": "RTLLM-GEN-001",
+    "title": "Одноразрядный BCD-сумматор",
+    "source_directory": "Arithmetic/Adder/adder_bcd",
+    "source_commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "task_type": "spec_to_rtl",
+    "track": "rtllm_adapted_generation",
+    "status": "proposed_not_imported_not_qualified",
+    "contract_proposal": {
+      "module": "adder_bcd",
+      "ports": {
+        "A": 4,
+        "B": 4,
+        "Cin": 1,
+        "Sum": 4,
+        "Cout": 1
+      },
+      "input_domain": "A,B in 0..9; Cin in 0..1; values 10..15 outside contract",
+      "behavior": "Sum=(A+B+Cin)%10; Cout=(A+B+Cin)>=10; combinational"
+    },
+    "hidden_check_plan": [
+      "interface and combinational response",
+      "all 200 legal input combinations",
+      "zero and decimal boundary",
+      "carry-in and decimal carry-out",
+      "operand symmetry",
+      "repeat input changes without a clock"
+    ],
+    "qualification_mutants": [
+      "no decimal correction",
+      "ignore Cin",
+      "Cout derived from binary bit 4",
+      "truncate intermediate sum",
+      "constant outputs"
+    ],
+    "visible_spec_clarifications": [
+      "Явно ограничить A и B десятичными цифрами. Неверные BCD-коды не дают FAIL."
+    ],
+    "source_files": {
+      "Arithmetic/Adder/adder_bcd/design_description.txt": {
+        "sha256": "b38196c578dd6285cb2fefbd693b63098509818f5c9d206481b70fdbe13c8c36",
+        "bytes": 1024,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_bcd/design_description.txt"
+      },
+      "Arithmetic/Adder/adder_bcd/makefile": {
+        "sha256": "d0cb8f2e18976011ca06ecd8dfa1764860754c42d49877a731db73039db0f559",
+        "bytes": 300,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_bcd/makefile"
+      },
+      "Arithmetic/Adder/adder_bcd/testbench.v": {
+        "sha256": "05c80fdf3f9660c5bcfc35f24dd73f46cb40b3be506589bc8747db4703f70323",
+        "bytes": 1451,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_bcd/testbench.v"
+      },
+      "Arithmetic/Adder/adder_bcd/verified_adder_bcd.v": {
+        "sha256": "7bc3695726c0dc21f88fb6752e092dfb781eee82974af1e1f5e371986fd8c779",
+        "bytes": 953,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_bcd/verified_adder_bcd.v"
+      }
+    },
+    "agent_receives": [
+      "normalized task with full observable contract",
+      "interface-only RTL stub",
+      "fixed filelist",
+      "standard compiler/simulator/synthesis tools"
+    ],
+    "agent_excluded": [
+      "upstream reference RTL",
+      "upstream testbench",
+      "hidden testbench",
+      "oracle models",
+      "mutation variants",
+      "other trials",
+      "upstream generated answers"
+    ],
+    "qualification_status": "not_run"
+  },
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

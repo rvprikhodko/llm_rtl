@@ -1,0 +1,57 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-038",
+  "case_version": "rtllm-upstream-import-1.0.0",
+  "title": "calendar",
+  "suite": "rtllm-generation",
+  "category": "Miscellaneous",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "calendar",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/calendar",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "9f4d90cde753dc658801a7f6e1ac9f773ebd284d7e1f2b507a3ba7b84f17d6a3",
+      "makefile": "e549a36faa3636040ca7dd45e3679d9145055d63e56297a8b816cd768fc8e24f",
+      "reference.txt": "3f0fd2eb09f451ed784ec2f56c228be36190b4051abab01b121cf42bf70ca821",
+      "testbench.v": "50f9797c93eadd11cd73c8caa64c0c01e78b743e1d62f8f1ea653192a3c37535",
+      "verified_calendar.v": "aa9a3069521b019f973c9c8fdc8fe166ef2e1cbc5d03b29f253e88cb6fe3e7a9"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-upstream-audit-v1",
+    "source_files": [
+      "rtl/calendar.v"
+    ],
+    "hidden_testbench": "evaluator/testbench.v",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/calendar.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_audit_and_contract_review_required",
+  "model_execution_enabled": false,
+  "contract_status": "original_description_preserved; ambiguity_review_required",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

@@ -1,0 +1,127 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Control/Finite State Machine/sequence_detector",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "a1720ed65981016be3804a66f73beb8f25481edb442645090aaae46de17d5626",
+      "makefile": "c0819d631a6c862fc0bdd5432f35c080cc58ebe764bffb05989f28f55ce0c83b",
+      "testbench.v": "b3f41b22003d03a835e2a37a7ee1536c2d1724a58d5021fc4864e19af86e645a",
+      "verified_sequence_detector.v": "a4cc0144891bfeccffdbc9a3725b04d45d6ef3f4e07f028b750f4209b96cd965"
+    }
+  },
+  "adaptation": {
+    "original_top": "sequence_detector",
+    "public_top": "sequence_detector",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": {
+    "id": "RTLLM-GEN-004",
+    "title": "Детектор последовательности 1001",
+    "source_directory": "Control/Finite State Machine/sequence_detector",
+    "source_commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "task_type": "spec_to_rtl",
+    "track": "rtllm_adapted_generation",
+    "status": "proposed_not_imported_not_qualified",
+    "contract_proposal": {
+      "module": "sequence_detector",
+      "ports": {
+        "clk": 1,
+        "rst_n": 1,
+        "data_in": 1,
+        "sequence_detected": 1
+      },
+      "behavior": "Sample one bit per posedge. After the edge sampling the final 1 of 1001, output is high for one cycle. Overlapping matches supported; 1001001 detects at samples 4 and 7.",
+      "reset": "asynchronous active low; clears history and output"
+    },
+    "hidden_check_plan": [
+      "interface and reset",
+      "single match at each stream offset",
+      "all streams of length 12",
+      "overlapping and repeated matches",
+      "near matches and constant streams",
+      "exact output-cycle alignment",
+      "reset inside each partial prefix and seeded long streams"
+    ],
+    "qualification_mutants": [
+      "recognize 1011 instead",
+      "disable overlap",
+      "early or delayed pulse",
+      "sticky detected output",
+      "retain partial prefix through reset",
+      "constant detected"
+    ],
+    "visible_spec_clarifications": [
+      "Явно задать перекрытия, момент появления и длительность импульса. Уточнения доступны агенту."
+    ],
+    "source_files": {
+      "Control/Finite State Machine/sequence_detector/design_description.txt": {
+        "sha256": "a1720ed65981016be3804a66f73beb8f25481edb442645090aaae46de17d5626",
+        "bytes": 1437,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Control/Finite%20State%20Machine/sequence_detector/design_description.txt"
+      },
+      "Control/Finite State Machine/sequence_detector/makefile": {
+        "sha256": "c0819d631a6c862fc0bdd5432f35c080cc58ebe764bffb05989f28f55ce0c83b",
+        "bytes": 308,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Control/Finite%20State%20Machine/sequence_detector/makefile"
+      },
+      "Control/Finite State Machine/sequence_detector/testbench.v": {
+        "sha256": "b3f41b22003d03a835e2a37a7ee1536c2d1724a58d5021fc4864e19af86e645a",
+        "bytes": 1186,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Control/Finite%20State%20Machine/sequence_detector/testbench.v"
+      },
+      "Control/Finite State Machine/sequence_detector/verified_sequence_detector.v": {
+        "sha256": "a4cc0144891bfeccffdbc9a3725b04d45d6ef3f4e07f028b750f4209b96cd965",
+        "bytes": 978,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Control/Finite%20State%20Machine/sequence_detector/verified_sequence_detector.v"
+      }
+    },
+    "agent_receives": [
+      "normalized task with full observable contract",
+      "interface-only RTL stub",
+      "fixed filelist",
+      "standard compiler/simulator/synthesis tools"
+    ],
+    "agent_excluded": [
+      "upstream reference RTL",
+      "upstream testbench",
+      "hidden testbench",
+      "oracle models",
+      "mutation variants",
+      "other trials",
+      "upstream generated answers"
+    ],
+    "qualification_status": "not_run"
+  },
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "4a387b7e6bacfd491fc56b154b75154702a3b3cde1e7dbfcceb8a1d2cff7acb8",
+      "evaluator/testbench.v": "b3f41b22003d03a835e2a37a7ee1536c2d1724a58d5021fc4864e19af86e645a",
+      "oracle/project/filelist.f": "29083ba6446d02ce8b649efe47809d25cfe6dcc2e318db60524a331f590954d8",
+      "oracle/project/rtl/sequence_detector.v": "573bbf1a2e9afb77960131b731cd6aae85b3508a09465c7589a131b517401f23",
+      "project/filelist.f": "29083ba6446d02ce8b649efe47809d25cfe6dcc2e318db60524a331f590954d8",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/sequence_detector.v": "05c46cbe6615940933298af3186705536220fb828de5ca3be57d67e77a825f01",
+      "project/TASK.md": "f015a3afd66c0c2466ef47f2deafdc5f3cb7ba306bcfa59df2dbd52ec82f3e44",
+      "prompts/01_task.txt": "f015a3afd66c0c2466ef47f2deafdc5f3cb7ba306bcfa59df2dbd52ec82f3e44",
+      "provenance.json": "bda7a38589059471ff81b7a4a2d9def540820da5784ff547af57c77792b2024f",
+      "source/design_description.txt": "a1720ed65981016be3804a66f73beb8f25481edb442645090aaae46de17d5626",
+      "source/makefile": "c0819d631a6c862fc0bdd5432f35c080cc58ebe764bffb05989f28f55ce0c83b",
+      "source/testbench.v": "b3f41b22003d03a835e2a37a7ee1536c2d1724a58d5021fc4864e19af86e645a",
+      "source/verified_sequence_detector.v": "a4cc0144891bfeccffdbc9a3725b04d45d6ef3f4e07f028b750f4209b96cd965"
+    },
+    "visible_contract": "На каждом положительном фронте принимается один бит. После принятия последнего бита 1001 выход равен 1 один такт. Перекрытия поддерживаются: 1001001 даёт импульсы на битах 4 и 7. Асинхронный активный нулём rst_n очищает историю и выход.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": false
+  }
+}

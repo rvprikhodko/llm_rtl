@@ -1,0 +1,50 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/edge_detect",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "b43f7c9c42905a08212e5662720e1866689b2c8125efbb7994500d511d6690bc",
+      "makefile": "970dd78016f8396652e2ab9e5e5fbe58562aad15bdafc015617cbcff7334a255",
+      "testbench.v": "f2186de69147c392f2bf65d1763951f1856e98f04cc7168867056fbb00a13a88",
+      "verified_edge_detect.v": "6b1596f9961cad0c28efb27c21a7ef527d2afbdf4ff00b263ed2e8082a8fbce6"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_edge_detect",
+    "public_top": "edge_detect",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "53485534cc51e7c4e3d7e762ca02f38d00cf7453c50515fa572c7293f4b2faae",
+      "evaluator/testbench.v": "f2186de69147c392f2bf65d1763951f1856e98f04cc7168867056fbb00a13a88",
+      "oracle/project/filelist.f": "1dbc45a2532eba8daa44eeee199d8d735db2edc10aee7a3c90e9dd7dcadbed81",
+      "oracle/project/rtl/edge_detect.v": "aa28687ea737aab9a2c63707c4925f83aa406f3c0029857d66e2408f093cccaf",
+      "project/filelist.f": "1dbc45a2532eba8daa44eeee199d8d735db2edc10aee7a3c90e9dd7dcadbed81",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/edge_detect.v": "e391625113792f18645f2628ea8c44bbef124fed068053c91e9686c81a10a825",
+      "project/TASK.md": "d3ce71abc09abe8ff043afec39d84fecb73ccb02844bec4f8e45c29caa34d8f0",
+      "prompts/01_task.txt": "d3ce71abc09abe8ff043afec39d84fecb73ccb02844bec4f8e45c29caa34d8f0",
+      "provenance.json": "f13299645b49758753abfa8a61b953d3925d9518062bd14501b8e420c348dad6",
+      "source/design_description.txt": "b43f7c9c42905a08212e5662720e1866689b2c8125efbb7994500d511d6690bc",
+      "source/makefile": "970dd78016f8396652e2ab9e5e5fbe58562aad15bdafc015617cbcff7334a255",
+      "source/testbench.v": "f2186de69147c392f2bf65d1763951f1856e98f04cc7168867056fbb00a13a88",
+      "source/verified_edge_detect.v": "6b1596f9961cad0c28efb27c21a7ef527d2afbdf4ff00b263ed2e8082a8fbce6"
+    },
+    "visible_contract": "На положительном фронте сравни текущий a с предыдущим принятым a. rise=1 при переходе 0→1, down=1 при переходе 1→0. В остальных случаях оба выхода равны 0. Импульс длится один такт. Асинхронный активный нулём rst_n очищает выходы и историю до 0.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": false
+  }
+}

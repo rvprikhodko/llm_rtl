@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Frequency divider/freq_div",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "781fb97e943c0998f6cc7573b772214ab8c242905531d2e95577593e9d0910e0",
+      "makefile": "d751250bf0c4e7236a0e97d2254b2921c5b5436a1126169afc5c143645301ed7",
+      "testbench.v": "3a24463619481aa88979edeb0721fef154f62d2c9aa09d9c4b56c3a24c0e3300",
+      "verified_freq_div.v": "01e245de204b7d8b33f04909e7ed05a4e1f0ec2ef3667dadb7283e9058738950"
+    }
+  },
+  "adaptation": {
+    "original_top": "freq_div",
+    "public_top": "freq_div",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

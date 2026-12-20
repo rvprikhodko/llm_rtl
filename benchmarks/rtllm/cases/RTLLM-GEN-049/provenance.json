@@ -1,0 +1,27 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Signal generation/signal_generator",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "6b930b83267aac2eda4016500914041d3e6f5ba04c3b002da1143a3841e398ca",
+      "makefile": "dad0c27b3c8835073595b9abfb75084950d72beb3837a76ab66b7eec08b3b882",
+      "testbench.v": "53b6eadedabe49eb0db5d013de4e2efa68c3365d3936aa045fca8a450e004ed8",
+      "tri_gen.txt": "1eb5ce27830b09108fffb49ca9c2a2ce1e6212a89b64557f4d768c039ef8507f",
+      "verified_signal_generator.v": "ef8fb029d6d48f1560e3663dc7170b6638f8b050f6374ea2bd638145a3d5f503"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_signal_generator",
+    "public_top": "signal_generator",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

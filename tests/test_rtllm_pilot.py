@@ -1,0 +1,96 @@
+import sys
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import rtllm_stage3 as stage
+from evaluate_rtl import extract, extract_case, matches, pass_at_k, suite
+from rtllm_pilot import CASES, FULL, digest, task
+
+
+class PilotTest(unittest.TestCase):
+    def test_metric(self):
+        self.assertAlmostEqual(pass_at_k(5, 2, 1), 0.4)
+        self.assertAlmostEqual(pass_at_k(5, 2, 2), 0.7)
+        self.assertEqual(pass_at_k(5, 0, 5), 0)
+        self.assertEqual(pass_at_k(5, 1, 5), 1)
+        self.assertAlmostEqual(pass_at_k(20, 1, 10), 0.5)
+        with self.assertRaises(ValueError):
+            pass_at_k(5, 2, 10)
+
+    def test_extract(self):
+        self.assertEqual(extract("module x; // endmodule"), "")
+        self.assertEqual(extract("module x; /* endmodule */"), "")
+        code = "module wrong_name; endmodule\nmodule helper; endmodule\n"
+        self.assertEqual(extract("Answer:\n```verilog\n" + code + "```"), code)
+        self.assertEqual(extract("assign a=b;"), "")
+        clock = "`timescale 1ns/1ps\nmodule x; endmodule\n"
+        self.assertEqual(extract_case(clock, "RTLLM-GEN-045"), clock)
+        self.assertNotIn("timescale", extract_case(clock, "RTLLM-GEN-046"))
+
+    def test_line_endings(self):
+        self.assertTrue(matches(b"a\r\n", digest(b"a\n")))
+        self.assertFalse(matches(b"b\n", digest(b"a\n")))
+
+    def test_bundled_corpus(self):
+        stage.verify_assets()
+        self.assertEqual(len(list(CASES.glob("*/prompt.md"))), 50)
+        for i in FULL:
+            case, instruction = task(i)
+            prompt = CASES / case["id"] / "prompt.md"
+            self.assertEqual(instruction, prompt.read_text(encoding="utf-8").removesuffix("\n"))
+
+
+    def test_visible_spec(self):
+        for i in FULL:
+            case, prompt = task(i)
+            self.assertIn("module " + case["target_module"], prompt)
+            self.assertNotIn("VAI_CONTRACT_OK", prompt)
+            self.assertNotIn("testbench.v", prompt)
+            checked, tests = suite(i)
+            self.assertEqual(checked["id"], case["id"])
+            self.assertTrue(tests)
+        self.assertNotIn("remain set to 1", task(39)[1])
+        self.assertEqual(set(suite(40)[1]), {"contract"})
+        self.assertIn("reference.txt", suite(38)[0]["local_data"])
+        self.assertIn("module freq_divbyodd #(parameter NUM_DIV=5)", task(37)[1])
+        self.assertEqual([i for i in FULL if set(suite(i)[1]) == {"contract"}],
+                         [3,5,6,7,17,18,19,20,21,22,28,30,36,37,40,42,43,44])
+
+    def test_offline_report(self):
+        manifest = dict(image="img", profile=stage.PROFILE, samples=20, jobs={}, modes={})
+        records = {}
+        root = Path("trial")
+        code = "module x; endmodule\n"
+        for n in FULL:
+            cid = f"RTLLM-GEN-{n:03}"
+            manifest["modes"][cid] = ["contract"]
+        for seed in stage.SEEDS:
+            for name in stage.ORDER:
+                job = dict(seed=seed, step=1335, revision="v", adapter_sha256=str(seed),
+                           config_sha256="cfg", model=name, lr=0.001)
+                manifest["jobs"][f"s{seed}/{name}"] = job
+                base = root / f"s{seed}"
+                folder = base / stage.PROFILE / name
+                records[folder / "summary.json"] = dict(series=job, samples=20, profile=stage.PROFILE,
+                    image="img", metrics={k: 1 for k in stage.METRICS})
+                for n in FULL:
+                    cid = f"RTLLM-GEN-{n:03}"
+                    spec = dict(job, case=cid, sampling_seed=173000 + 10000*seed + n)
+                    records[base / name / (cid + ".json")] = dict(spec=spec, outputs=[dict(text=code)]*20,
+                                                                  batch_seconds=1, peak_allocated_bytes=1)
+                    result = dict(case_id=cid, verdict="pass", checks={"compile": {"status":"pass"}})
+                    for j in range(20):
+                        records[folder / cid / f"{j}.json"] = dict(image="img", code=code, compiled=True,
+                                                                  passed=True, tests={"contract":result})
+        with patch.object(stage, "read", records.__getitem__), patch.object(stage, "table") as output:
+            stage.report(root, manifest)
+            self.assertEqual([len(c.args[1]) for c in output.call_args_list], [1000, 20, 4])
+            records[root / "s0" / stage.PROFILE / stage.ORDER[0] / "RTLLM-GEN-001/0.json"]["tests"] = {}
+            with self.assertRaises(ValueError):
+                stage.report(root, manifest)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/traffic_light",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "9b10903e7cc88e7da0ecd7acc60685302e74c33891dc030d362fd64afcc25506",
+      "makefile": "adaf30b7d1f8379236f4ef4fd57c9346727459d843787cd7e403827ed070fbac",
+      "testbench.v": "270cdacf8544889440e53fb0d457516723918893c5f5cc47aa8ccc57fc098b76",
+      "verified_traffic_light.v": "f4fe30d2867d48011e1c9d459b318d3cae99ed1959cfb419317d98708a9e89bc"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_traffic_light",
+    "public_top": "traffic_light",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

@@ -1,0 +1,10 @@
+// Interface-only task stub. Implement the required behavior.
+module adder_16bit (
+    input wire [15:0] a,
+    input wire [15:0] b,
+    input wire Cin,
+    output wire [15:0] y,
+    output wire Co
+);
+
+endmodule

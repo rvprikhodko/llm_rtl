@@ -1,0 +1,58 @@
+[
+  {
+    "id": "unsigned_only",
+    "file": "qualification/mutants/unsigned_only.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "9b34509dc693ea18d9ddbb03431c04fff1ac860271908c45da933d0abe86deff"
+  },
+  {
+    "id": "swap_result_fields",
+    "file": "qualification/mutants/swap_result_fields.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "4ac3ccbb557ee1b4efc045f1befeec1c92a89f2dc5909930bd7446e4c188e08a"
+  },
+  {
+    "id": "remainder_zero",
+    "file": "qualification/mutants/remainder_zero.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "311590e3f0939ac566e5685fefe2b59368a07b19417a9a46ec247f799b7b9994"
+  },
+  {
+    "id": "valid_not_consumed",
+    "file": "qualification/mutants/valid_not_consumed.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "2db9565d5c0741238d1ff0b1c44b86703e1d5138c16fe8a77cae9c0f0fb09547"
+  },
+  {
+    "id": "constant_zero",
+    "file": "qualification/mutants/constant_zero.v",
+    "kind": "constant_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "8ec53f6975e5890943e03e3bee45ba756779d4543c9c0e0407e54793efd09336"
+  },
+  {
+    "id": "constant_one",
+    "file": "qualification/mutants/constant_one.v",
+    "kind": "constant_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "9fa141c68e6764530fe74b99c55d9a13f69383590503c898bee146fe3eb64b91"
+  },
+  {
+    "id": "undriven_outputs",
+    "file": "qualification/mutants/undriven_outputs.v",
+    "kind": "unknown_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "703da5c5b93c75d07ce0e2f670496f91b601e74ad12624d1027e5f784227fdb9"
+  }
+]

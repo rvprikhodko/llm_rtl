@@ -1,0 +1,106 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/parallel2serial",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "690e82a1f60b4a170a1d39f4277b66ec46ed9dddb5ee5f0ab980dd83301e9ee4",
+      "makefile": "ebe0de1e4677e7c1de5cb6a948b9be07c2994466e5b903861e86ad927ffd30bf",
+      "testbench.v": "5e58d526baa6e5e4c04141b85b6e7b512c469bb209829bb657e67df63fda4721",
+      "verified_parallel2serial.v": "730ebfdfce685f046173499418944f1d0cf07a8bc99f9f9f85abbbbaebeb1e1e"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_parallel2serial",
+    "public_top": "parallel2serial",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": {
+    "id": "RTLLM-GEN-005",
+    "title": "Преобразование 4 бит в последовательный поток",
+    "source_directory": "Miscellaneous/Others/parallel2serial",
+    "source_commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "task_type": "spec_to_rtl",
+    "track": "rtllm_adapted_generation",
+    "status": "proposed_not_imported_not_qualified",
+    "contract_proposal": {
+      "module": "parallel2serial",
+      "ports": {
+        "clk": 1,
+        "rst_n": 1,
+        "d": 4,
+        "valid_out": 1,
+        "dout": 1
+      },
+      "behavior": "First load on fourth posedge after reset release, then every fourth edge. Latch d and emit bits 3,2,1,0 over four output cycles. valid_out=1 marks only the first bit, not validity of every bit. Input changes between loads do not affect current word.",
+      "reset": "asynchronous active low; dout and valid_out reset to zero; restart phase"
+    },
+    "hidden_check_plan": [
+      "interface and startup phase",
+      "all 16 input words",
+      "MSB-to-LSB order",
+      "first-bit marker once per four cycles",
+      "continuous changing words",
+      "change d between loading edges",
+      "reset after each bit position"
+    ],
+    "qualification_mutants": [
+      "LSB first",
+      "dout wired directly to d[3]",
+      "valid_out high for every bit",
+      "wrong first-load phase",
+      "reload input every edge",
+      "ignore mid-word reset"
+    ],
+    "visible_spec_clarifications": [
+      "valid_out в эталоне является маркером первого бита. Это нужно явно объяснить, несмотря на название сигнала.",
+      "Первую загрузку после сброса и период загрузки добавить в видимый контракт.",
+      "Эталон называет модуль verified_parallel2serial; использовать скрытый wrapper."
+    ],
+    "source_files": {
+      "Miscellaneous/Others/parallel2serial/design_description.txt": {
+        "sha256": "690e82a1f60b4a170a1d39f4277b66ec46ed9dddb5ee5f0ab980dd83301e9ee4",
+        "bytes": 1480,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/parallel2serial/design_description.txt"
+      },
+      "Miscellaneous/Others/parallel2serial/makefile": {
+        "sha256": "ebe0de1e4677e7c1de5cb6a948b9be07c2994466e5b903861e86ad927ffd30bf",
+        "bytes": 306,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/parallel2serial/makefile"
+      },
+      "Miscellaneous/Others/parallel2serial/testbench.v": {
+        "sha256": "5e58d526baa6e5e4c04141b85b6e7b512c469bb209829bb657e67df63fda4721",
+        "bytes": 1724,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/parallel2serial/testbench.v"
+      },
+      "Miscellaneous/Others/parallel2serial/verified_parallel2serial.v": {
+        "sha256": "730ebfdfce685f046173499418944f1d0cf07a8bc99f9f9f85abbbbaebeb1e1e",
+        "bytes": 613,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Miscellaneous/Others/parallel2serial/verified_parallel2serial.v"
+      }
+    },
+    "agent_receives": [
+      "normalized task with full observable contract",
+      "interface-only RTL stub",
+      "fixed filelist",
+      "standard compiler/simulator/synthesis tools"
+    ],
+    "agent_excluded": [
+      "upstream reference RTL",
+      "upstream testbench",
+      "hidden testbench",
+      "oracle models",
+      "mutation variants",
+      "other trials",
+      "upstream generated answers"
+    ],
+    "qualification_status": "not_run"
+  },
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/synchronizer",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "2a763a4120bcffae5dd421f9e5cf6292fb65fcf16433f40c91282c119228cb3f",
+      "makefile": "e3042d7e9cf6f0b0c47de35659f6f1cd4ddb3d5c602edf6f602d9826b44d8f64",
+      "testbench.v": "0d20968418301ed61df89fe95dc3b76b9cc8bbc231cf4f03bd31546cfd92a7df",
+      "verified_synchronizer.v": "384bdb6c873e02763cecbe80647460d6eb86222ce0d0fcdeacf6e405f46dd679"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_synchronizer",
+    "public_top": "synchronizer",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

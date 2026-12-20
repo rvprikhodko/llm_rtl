@@ -1,0 +1,68 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-029",
+  "case_version": "rtllm-repair-1.0.0",
+  "title": "asyn_fifo",
+  "suite": "rtllm-generation",
+  "category": "Memory",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "asyn_fifo",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Memory/FIFO/asyn_fifo",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "26037554c6ccc19811444a1bbeb9bc811dd42e8f41de6a2503b906a35f2eab7b",
+      "makefile": "651afe5cd1e556cc4fc138066e0a96984c32bb50e9d5a802993a138d76f6a977",
+      "rempty.txt": "d7dfcf7c4aa0b7ee4ff8599fe3f5906265f3b9115e7c236bf9ae0b61736d0adc",
+      "tdata.txt": "8fcbfdc2b1dc5ffd522e6f48ef160cc1e1e5fe34ec7dbff9946e8a89b61b558a",
+      "testbench.v": "fe6b07020d96443909b5c65f7db742d25bb9bf066eebc563bbbe6452376a5183",
+      "verified_asyn_fifo.v": "a209fc65f57bcda0fa930944653f047a8cd530f3bde5f015e4bebb10c58b1a49",
+      "wfull.txt": "d2b19da174137eb2de9340c171427f2aaa096215160698afda150c8299dc37d4"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-repair-v1",
+    "source_files": [
+      "rtl/asyn_fifo.v"
+    ],
+    "hidden_testbench": "evaluator/repaired_tb.sv",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true,
+    "check_groups": [
+      "reset_and_empty_reads",
+      "capacity_and_rejected_overflow",
+      "order_and_pointer_wrap",
+      "different_clock_interleaving",
+      "mid_queue_reset",
+      "concurrent_async_clocks"
+    ],
+    "synthesis_required": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/asyn_fifo.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_repair_qualification_required",
+  "model_execution_enabled": false,
+  "contract_status": "normalized-visible-contract-v1",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-042",
+  "case_version": "rtllm-vai-adapted-1.0.0",
+  "title": "traffic_light",
+  "suite": "rtllm-generation",
+  "category": "Miscellaneous",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "traffic_light",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Others/traffic_light",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "9b10903e7cc88e7da0ecd7acc60685302e74c33891dc030d362fd64afcc25506",
+      "makefile": "adaf30b7d1f8379236f4ef4fd57c9346727459d843787cd7e403827ed070fbac",
+      "testbench.v": "270cdacf8544889440e53fb0d457516723918893c5f5cc47aa8ccc57fc098b76",
+      "verified_traffic_light.v": "f4fe30d2867d48011e1c9d459b318d3cae99ed1959cfb419317d98708a9e89bc"
+    },
+    "adaptation": {
+      "profile": "vai-explicit-contract-v1",
+      "parent_corpus_id": "b3d34dd4f9cd5ce3316e330d21b31dd047acee9f5520cf49c2962084789b3911",
+      "original_preserved_at": "upstream/",
+      "normative_prompt": "prompts/01_task.txt"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_independent_adapted",
+    "profile": "rtllm-adapted-v1",
+    "source_files": [
+      "rtl/traffic_light.v"
+    ],
+    "hidden_testbench": "evaluator/testbench.v",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true,
+    "diagnostic_testbench": "upstream/testbench.v"
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/traffic_light.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "pending_independent_qualification",
+  "model_execution_enabled": false,
+  "contract_status": "explicit_adapted_contract",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

@@ -1,0 +1,13 @@
+--- upstream-normalized/asyn_fifo.v
++++ repaired/asyn_fifo.v
+@@ -117,8 +117,8 @@
+ 	end
+ end
+ 
+-assign wfull = (wptr == {~rptr_syn[ADDR_WIDTH:ADDR_WIDTH-1],rptr_syn[ADDR_WIDTH-2:0]});
+-assign rempty = (rptr == wptr_syn);
++assign wfull = (waddr_gray == {~rptr_syn[ADDR_WIDTH:ADDR_WIDTH-1],rptr_syn[ADDR_WIDTH-2:0]});
++assign rempty = (raddr_gray == wptr_syn);
+ 
+ /***********RAM*********/
+ wire 	wen	;

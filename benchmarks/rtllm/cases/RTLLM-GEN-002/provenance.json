@@ -1,0 +1,109 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Adder/adder_pipe_64bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "f5f1f2f71dcc559f37b2b0f41ccf286110e3afeb147f894cb94ded1ad90547bc",
+      "makefile": "037819bee9f35158c373d1c2ded651a47e8f239f5bac6b265ac3f9192038df9e",
+      "testbench.v": "07a84afbcfea71800dd87410ca75e27e77b2ed66363b296d10241897d63745da",
+      "verified_adder_64bit.v": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_adder_64bit",
+    "public_top": "adder_pipe_64bit",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": {
+    "id": "RTLLM-GEN-002",
+    "title": "Конвейерный 64-битный сумматор",
+    "source_directory": "Arithmetic/Adder/adder_pipe_64bit",
+    "source_commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "task_type": "spec_to_rtl",
+    "track": "rtllm_adapted_generation",
+    "status": "proposed_not_imported_not_qualified",
+    "contract_proposal": {
+      "module": "adder_pipe_64bit",
+      "ports": {
+        "clk": 1,
+        "rst_n": 1,
+        "i_en": 1,
+        "adda": 64,
+        "addb": 64,
+        "result": 65,
+        "o_en": 1
+      },
+      "parameters": "DATA_WIDTH=64, STG_WIDTH=16 only; alternate values not scored",
+      "behavior": "Four registered stages. Input sampled at edge k with i_en=1 produces o_en=1 and 65-bit sum after edge k+3. i_en=0 inserts a bubble; no global stall. One input per edge is supported.",
+      "reset": "asynchronous active low, flush pending outputs; result ignored while o_en=0"
+    },
+    "hidden_check_plan": [
+      "interface and 65-bit result",
+      "carry across bits 15/31/47/63",
+      "exact edge k to k+3 latency",
+      "continuous changing input stream",
+      "isolated inputs and enable bubbles",
+      "reset mid-pipeline and flush",
+      "deterministic stream compared with queue scoreboard"
+    ],
+    "qualification_mutants": [
+      "drop bit 64",
+      "off-by-one o_en",
+      "misaligned carry between stages",
+      "hold whole pipeline when i_en=0",
+      "ignore reset flush",
+      "constant or combinational result"
+    ],
+    "visible_spec_clarifications": [
+      "Исходное описание не фиксирует число тактов. Полный временной контракт нужно добавить в видимое задание.",
+      "Эталон называет модуль verified_adder_64bit. Для скрытого эталонного прогона нужен явный wrapper.",
+      "Новая задача оценивает наблюдаемое поведение конвейера. Точная микроархитектура ripple carry и PPA не оцениваются."
+    ],
+    "source_files": {
+      "Arithmetic/Adder/adder_pipe_64bit/design_description.txt": {
+        "sha256": "f5f1f2f71dcc559f37b2b0f41ccf286110e3afeb147f894cb94ded1ad90547bc",
+        "bytes": 1116,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_pipe_64bit/design_description.txt"
+      },
+      "Arithmetic/Adder/adder_pipe_64bit/makefile": {
+        "sha256": "037819bee9f35158c373d1c2ded651a47e8f239f5bac6b265ac3f9192038df9e",
+        "bytes": 306,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_pipe_64bit/makefile"
+      },
+      "Arithmetic/Adder/adder_pipe_64bit/testbench.v": {
+        "sha256": "07a84afbcfea71800dd87410ca75e27e77b2ed66363b296d10241897d63745da",
+        "bytes": 1769,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_pipe_64bit/testbench.v"
+      },
+      "Arithmetic/Adder/adder_pipe_64bit/verified_adder_64bit.v": {
+        "sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+        "bytes": 3827,
+        "url": "https://raw.githubusercontent.com/hkust-zhiyao/RTLLM/51ed553d0ffd32797a1a0a13e051656bf302c81f/Arithmetic/Adder/adder_pipe_64bit/verified_adder_64bit.v"
+      }
+    },
+    "agent_receives": [
+      "normalized task with full observable contract",
+      "interface-only RTL stub",
+      "fixed filelist",
+      "standard compiler/simulator/synthesis tools"
+    ],
+    "agent_excluded": [
+      "upstream reference RTL",
+      "upstream testbench",
+      "hidden testbench",
+      "oracle models",
+      "mutation variants",
+      "other trials",
+      "upstream generated answers"
+    ],
+    "qualification_status": "not_run"
+  },
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

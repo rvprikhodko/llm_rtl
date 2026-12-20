@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Control/Finite State Machine/fsm",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "a7eea663bbfb91998dffefae2fbffb20f9840cb1ce361286c92c4569b6769674",
+      "makefile": "20b6009fb0ba1bb099768155f9872cc566a739fec58aca5b0953c0dff4d111c4",
+      "testbench.v": "77f50dcd0b5c748cab25508efe0685e1af5bd037e2c0b7299bc75aef6f67f667",
+      "verified_fsm.v": "ea1e64be378b21e14efa99484ed4763237328cb5def9fd51fee8f93d4d959c2d"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_fsm",
+    "public_top": "fsm",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

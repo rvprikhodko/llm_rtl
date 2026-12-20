@@ -1,0 +1,58 @@
+[
+  {
+    "id": "off_by_one",
+    "file": "qualification/mutants/off_by_one.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "1b5f1670369d8c4b8bbc7d3d60067edda27e95bedc6ad59f6869d554376d45d5"
+  },
+  {
+    "id": "ignore_freq",
+    "file": "qualification/mutants/ignore_freq.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "17e7a57aa227efd6b1c5645babf118f0c70659a65b52c3dd4f25ce5391e705b5"
+  },
+  {
+    "id": "short_counter",
+    "file": "qualification/mutants/short_counter.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "52f77bd86abfa31dec9519b0fe50cb3a2e4d3fccdecc2510cb15311c11d4be95"
+  },
+  {
+    "id": "wrong_initial",
+    "file": "qualification/mutants/wrong_initial.v",
+    "kind": "semantic",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "baf85ac26d5e9ee18420eac44a07725498102d1defd1e4bfd6bbf1b75e9c8f38"
+  },
+  {
+    "id": "constant_zero",
+    "file": "qualification/mutants/constant_zero.v",
+    "kind": "constant_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "052f3fb137497e8f0484462cd94d4b71bc84c9e9dbf48778de9717cbb163d409"
+  },
+  {
+    "id": "constant_one",
+    "file": "qualification/mutants/constant_one.v",
+    "kind": "constant_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "a075208fb9a842d52a22ad13a99346f7b572269d69618a9283a84b9fddb49af6"
+  },
+  {
+    "id": "undriven_outputs",
+    "file": "qualification/mutants/undriven_outputs.v",
+    "kind": "unknown_control",
+    "expected_compile": true,
+    "expected_verdict": "fail",
+    "sha256": "adcf9264d50fe6686f1f0432756b13f258cd729d2263f13d0a564be1a0efc3f8"
+  }
+]

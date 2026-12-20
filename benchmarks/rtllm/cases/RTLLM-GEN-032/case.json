@@ -1,0 +1,56 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-032",
+  "case_version": "rtllm-upstream-import-1.0.0",
+  "title": "LFSR",
+  "suite": "rtllm-generation",
+  "category": "Memory",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "LFSR",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Memory/Shifter/LFSR",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "6154471fcc6d73a92fdd13b0a0f574806700aafb11ec3eaec48bc25d49e4c0cb",
+      "makefile": "d05b7409b95b6a823ab448045356b1844b52ef2d652d7800282476cc110fb69d",
+      "testbench.v": "0c94cafa29ada46b0e8fbc0d1bd15ff33ad0afa4db98c37f74d7e880647cac13",
+      "verified_LFSR.v": "445e1e00eb81aee75b6d7fdd76695c9b2ae73ac9c5105615f75d4b9f2c57af77"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-upstream-audit-v1",
+    "source_files": [
+      "rtl/LFSR.v"
+    ],
+    "hidden_testbench": "evaluator/testbench.v",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/LFSR.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_audit_and_contract_review_required",
+  "model_execution_enabled": false,
+  "contract_status": "original_description_preserved; ambiguity_review_required",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

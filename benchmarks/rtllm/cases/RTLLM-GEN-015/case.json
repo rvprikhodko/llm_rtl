@@ -1,0 +1,56 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-015",
+  "case_version": "rtllm-upstream-import-1.0.0",
+  "title": "multi_16bit",
+  "suite": "rtllm-generation",
+  "category": "Arithmetic",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "multi_16bit",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Multiplier/multi_16bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "47576648e3df1a57490f542571f6f15fb51f86674aaef98f363a7823b05c4aed",
+      "makefile": "59f531e199a58a4cebdbb971c25f2e9d5175fec45f1856f8688232563c645249",
+      "testbench.v": "78e9b599707b0c5686ddd05266fe705015bec816297d5890061d97beea353b69",
+      "verified_multi_16bit.v": "e8f856d7b09ef1cbf301ae699b13954c1638ac8f57a53ffbd7783155e2d54ea9"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-upstream-audit-v1",
+    "source_files": [
+      "rtl/multi_16bit.v"
+    ],
+    "hidden_testbench": "evaluator/testbench.v",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/multi_16bit.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_audit_and_contract_review_required",
+  "model_execution_enabled": false,
+  "contract_status": "original_description_preserved; ambiguity_review_required",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

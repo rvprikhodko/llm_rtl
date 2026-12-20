@@ -1,0 +1,56 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-031",
+  "case_version": "rtllm-upstream-import-1.0.0",
+  "title": "barrel_shifter",
+  "suite": "rtllm-generation",
+  "category": "Memory",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "barrel_shifter",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Memory/Shifter/barrel_shifter",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "2dd37415a83c7238200cbc07b50d00239f4f2532af3832aa00a060d3ae52929c",
+      "makefile": "87aab3564f874bc6f60f01725dacda51a1e7e864424dc52ac7d20ef03d33b541",
+      "testbench.v": "1530b99a5cee55a9b6e4b12b878e772ee52cff84abafa4ad41d05718959cd563",
+      "verified_barrel_shifter.v": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-upstream-audit-v1",
+    "source_files": [
+      "rtl/barrel_shifter.v"
+    ],
+    "hidden_testbench": "evaluator/testbench.v",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/barrel_shifter.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_audit_and_contract_review_required",
+  "model_execution_enabled": false,
+  "contract_status": "original_description_preserved; ambiguity_review_required",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Adder/adder_8bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "56031f3ec5fae6d1d41154a71bf238410847de0e5e28e23f111af171f9fc75b4",
+      "makefile": "150a39a6cbf616c69ed2aecbe9f2c0a5d2d5a811a9542e9774d4a825874edf5f",
+      "testbench.v": "226c529e5e64eb272acb1ccb5ced70bdcd28e270f64a51b020f50a2adc7fa9f6",
+      "verified_adder_8bit.v": "ec6f653763cb7ccd07afa7223f4b66d5f9c37f307eb4cb1606fdfa556a7f444f"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_adder_8bit",
+    "public_top": "adder_8bit",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

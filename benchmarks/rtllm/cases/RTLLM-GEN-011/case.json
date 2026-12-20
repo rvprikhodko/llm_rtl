@@ -1,0 +1,61 @@
+{
+  "schema_version": "vai.benchmark-case.v2",
+  "id": "RTLLM-GEN-011",
+  "case_version": "rtllm-repair-1.0.0",
+  "title": "comparator_3bit",
+  "suite": "rtllm-generation",
+  "category": "Arithmetic",
+  "language": "verilog",
+  "task_type": "spec_to_rtl",
+  "target_module": "comparator_3bit",
+  "project_dir": "project",
+  "oracle_project_dir": "oracle/project",
+  "prompt_files": [
+    "prompts/01_task.txt"
+  ],
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Comparator/comparator_3bit",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "977cd1b8e6b773df16de4fdca3f6dea30dc46455c82042ef20ec2948604b6c1b",
+      "makefile": "9aa3b414c9f4900ea9e4058d56c85be4ebe9357d4eaafaf826ac562f660f7144",
+      "testbench.v": "f96e7996fd5f5cd0a2cfc6c7bfdd658d5d4137df8722897820ddfb238c65d06c",
+      "verified_comparator_3bit.v": "7f331b457a27a90ef781081ca3338218acbb8f640890f4a1676f9f8e21307407"
+    }
+  },
+  "evaluation": {
+    "type": "rtllm_upstream_probe_only",
+    "profile": "rtllm-repair-v1",
+    "source_files": [
+      "rtl/comparator_3bit.v"
+    ],
+    "hidden_testbench": "evaluator/repaired_tb.sv",
+    "data_dir": "evaluator/data",
+    "semantic_qualification_required": true,
+    "upstream_test_pass_is_not_independent_contract_acceptance": true,
+    "check_groups": [
+      "all_pairs",
+      "exclusive_known_outputs"
+    ],
+    "synthesis_required": true
+  },
+  "criteria": {
+    "require_workspace_changes": true,
+    "allowed_changed_paths": [
+      "rtl/comparator_3bit.v"
+    ],
+    "forbidden_changed_paths": [
+      "TASK.md",
+      "LICENSE",
+      "filelist.f"
+    ]
+  },
+  "qualification_status": "external_repair_qualification_required",
+  "model_execution_enabled": false,
+  "contract_status": "normalized-visible-contract-v1",
+  "expected_initial_result": "must_be_measured",
+  "expected_oracle_result": "must_be_measured"
+}

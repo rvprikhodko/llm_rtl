@@ -1,0 +1,26 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Control/Counter/JC_counter",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "562151aa7c605e33648ccfdd2c1f768950e6fbe16ad52ddc35e33b896bc57b5b",
+      "makefile": "a64aad3a5ff7acf7f90476c35ad035a614417d9762724e5027592183d5796b9e",
+      "testbench.v": "c04f5550514414ee42da3d4ab2efe33eb10649ef0f8859c0e8de50f0bdf33857",
+      "verified_JC_counter.v": "063822c3c64f8e0e0cf66dc1e1e06edfd48571e01dc73b728ac2aed225c4b48b"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_JC_counter",
+    "public_top": "JC_counter",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

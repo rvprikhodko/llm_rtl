@@ -8,3 +8,4 @@ dataset/
 # Training results from the stand
 runs/
 /experiments/
+__pycache__/

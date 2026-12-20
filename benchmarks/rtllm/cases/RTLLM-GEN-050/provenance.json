@@ -1,0 +1,50 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/Signal generation/square_wave",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "041d9c44829d46b71635dc56c8f739f50663e11d2c6685708a8289aee9ca2f00",
+      "makefile": "a7bde84af2da950067856536dc7bbd6e23297379904168fdb3043d2a42d5f32d",
+      "testbench.v": "c5258a22ec73312bcf090d16a7110607e08d46eb32d86510315b4cae2bb6c964",
+      "verified_square_wave.v": "f66679b43669251b4f314f17b1fde4b3989edd0562cc251b41958b3a39bb75ff"
+    }
+  },
+  "adaptation": {
+    "original_top": "square_wave",
+    "public_top": "square_wave",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "665ecc6808592fc972103b82fa039dc51c864bef3885ff15a1a16ae1d16e9ed0",
+      "evaluator/testbench.v": "c5258a22ec73312bcf090d16a7110607e08d46eb32d86510315b4cae2bb6c964",
+      "oracle/project/filelist.f": "92baface33699afa7002591c26185226f94980b0e9d7954c01869f0c32467d24",
+      "oracle/project/rtl/square_wave.v": "94a2cf7c9dda3e779dc1df3da9ba75596d624434f621e2f77616eea1fb53e550",
+      "project/filelist.f": "92baface33699afa7002591c26185226f94980b0e9d7954c01869f0c32467d24",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/square_wave.v": "adcf9264d50fe6686f1f0432756b13f258cd729d2263f13d0a564be1a0efc3f8",
+      "project/TASK.md": "1cde0ced0b0c40e800ffc36f5d09e4295294546c693767ad6ee2e81a95431f38",
+      "prompts/01_task.txt": "1cde0ced0b0c40e800ffc36f5d09e4295294546c693767ad6ee2e81a95431f38",
+      "provenance.json": "dcd6c459ef45d2b1b4e0b912b21a4b6ec75bf21ced91dc3a8af2f2a0c4b68729",
+      "source/design_description.txt": "041d9c44829d46b71635dc56c8f739f50663e11d2c6685708a8289aee9ca2f00",
+      "source/makefile": "a7bde84af2da950067856536dc7bbd6e23297379904168fdb3043d2a42d5f32d",
+      "source/testbench.v": "c5258a22ec73312bcf090d16a7110607e08d46eb32d86510315b4cae2bb6c964",
+      "source/verified_square_wave.v": "f66679b43669251b4f314f17b1fde4b3989edd0562cc251b41958b3a39bb75ff"
+    },
+    "visible_contract": "Начальные count=0 и wave_out=0. freq допустим от 1 до 255; значение 0 не оценивается. На каждом положительном фронте при count==freq-1 обнули count и инвертируй wave_out. Иначе увеличь 8-битный count по модулю 256. Правило действует также при изменении freq между фронтами.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": false
+  }
+}

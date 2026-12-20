@@ -1,0 +1,50 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Arithmetic/Divider/radix2_div",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "4d05a33590edb04685a6c0f3caf32e0ceef55814f682a0165a35cbb6cb071ce4",
+      "makefile": "de000712ca864fa1eaf45445b4c954a8536ad78b4c8d105cc85c7e4825d479c2",
+      "testbench.v": "ac148e3a5c599d0c487bc178943f3352ec8878bea27b5240853ecb802e0eb602",
+      "verified_radix2_div.v": "9d2d1bb5901e121303328cc8a9faa23190f3d999192b040d71c97716fd78ca1c"
+    }
+  },
+  "adaptation": {
+    "original_top": "radix2_div",
+    "public_top": "radix2_div",
+    "oracle_top_renamed": false,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false,
+  "repair": {
+    "parent_snapshot": "rtllm-2f23ce7a0dab50c3",
+    "parent_case_files_sha256": {
+      "case.json": "6c1b12a6310a24d8602aafb7e4eea7a1337383bfc1970d80650ae64e2cba890f",
+      "evaluator/testbench.v": "ac148e3a5c599d0c487bc178943f3352ec8878bea27b5240853ecb802e0eb602",
+      "oracle/project/filelist.f": "87e419157be3c4e456fc5540bba5fb95e52be794962d0f45cf24ba6c07359b8f",
+      "oracle/project/rtl/radix2_div.v": "dfa0eaaff082ae093b82d9dca7ad7223dd7948bb968e94080721aecdb8a58be0",
+      "project/filelist.f": "87e419157be3c4e456fc5540bba5fb95e52be794962d0f45cf24ba6c07359b8f",
+      "project/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+      "project/rtl/radix2_div.v": "703da5c5b93c75d07ce0e2f670496f91b601e74ad12624d1027e5f784227fdb9",
+      "project/TASK.md": "ad1c0e7da321a3899653e90679a5951b7411b966d170c42fbff292a27673aa4e",
+      "prompts/01_task.txt": "ad1c0e7da321a3899653e90679a5951b7411b966d170c42fbff292a27673aa4e",
+      "provenance.json": "0d3c1899b3089a47836ebf8d1c3a19e6a94726208264b1bed83c967428e0c4fb",
+      "source/design_description.txt": "4d05a33590edb04685a6c0f3caf32e0ceef55814f682a0165a35cbb6cb071ce4",
+      "source/makefile": "de000712ca864fa1eaf45445b4c954a8536ad78b4c8d105cc85c7e4825d479c2",
+      "source/testbench.v": "ac148e3a5c599d0c487bc178943f3352ec8878bea27b5240853ecb802e0eb602",
+      "source/verified_radix2_div.v": "9d2d1bb5901e121303328cc8a9faa23190f3d999192b040d71c97716fd78ca1c"
+    },
+    "visible_contract": "Синхронный активный единицей rst очищает res_valid и прерывает запрос. Запрос opn_valid подаётся одним тактом, когда предыдущий результат принят и вычисление не идёт. Операнды и sign сохраняются на входах до принятия результата. Результат доступен не позднее 16 положительных фронтов. Частное — младшие 8 бит, остаток — старшие 8 бит. sign=0: беззнаковое деление; sign=1: двухкомплементарные числа, частное округляется к нулю, знак остатка совпадает с делимым. Деление на 0 и -128/-1 не оцениваются. При res_ready=0 результат и res_valid удерживаются. При res_ready=1 валидный результат принимается на фронте.",
+    "testbench": "new independent contract test",
+    "upstream_files_preserved": true,
+    "oracle_behavior_changed": false,
+    "oracle_timescale_added": false
+  }
+}

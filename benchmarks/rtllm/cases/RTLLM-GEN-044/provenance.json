@@ -1,0 +1,27 @@
+{
+  "source": {
+    "type": "rtllm",
+    "repository": "https://github.com/hkust-zhiyao/RTLLM",
+    "commit": "51ed553d0ffd32797a1a0a13e051656bf302c81f",
+    "path": "Miscellaneous/RISC-V/alu",
+    "license": "MIT",
+    "upstream_files": {
+      "design_description.txt": "2cb873233648b1f8c8f688162735c18d705e243695cc4e5e398fba2200eadc97",
+      "makefile": "63b134506f8d8f2c19080ee3a26c76c4c5512f9771d5137ecf34456a462bcd95",
+      "reference.dat": "b6e90efc75ad43792cfaf5bcf77a928d8d391e3af2e710750e49cde80e272715",
+      "testbench.v": "d9a40250ad2a7993dc07f72de08d3af1ef13d22a72425ecdc7da48628778646f",
+      "verified_alu.v": "98dca493c6f226b3a9781bd69af8a7dd861d635210358779b6ddb20b1d59c8b3"
+    }
+  },
+  "adaptation": {
+    "original_top": "verified_alu",
+    "public_top": "alu",
+    "oracle_top_renamed": true,
+    "stub_origin": "port/required-parameter declarations only; no implementation"
+  },
+  "visible_project_contains_only_interface_not_reference_logic": true,
+  "original_prompt_preserved": true,
+  "proposed_contract_overlay": null,
+  "contract_overlay_applied": false,
+  "source_makefiles_executed": false
+}

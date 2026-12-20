@@ -1,0 +1,35 @@
+Please act as a professional Verilog designer.
+
+Implement a module of a 4-bit comparator with multiple bit-level comparators in combinational logic.
+
+Module name:  
+    comparator_4bit               
+Input ports:
+    A [3:0]: First 4-bit input operand (binary number to compare).
+    B [3:0]: Second 4-bit input operand (binary number to compare).
+Output ports:
+    A_greater: 1-bit output indicating if A is greater than B.
+    A_equal: 1-bit output indicating if A is equal to B.
+    A_less: 1-bit output indicating if A is less than B.
+
+Implementation:
+Comparison Logic: The module compares the two 4-bit binary numbers A and B using combinational logic.
+- A subtraction operation is performed: A - B. The result of this subtraction helps determine whether A is greater than, equal to, or less than B.
+- Carry Generation: If a borrow occurs during the subtraction, A is less than B (A_less).
+- If no borrow occurs and the result of subtraction is non-zero, A is greater than B (A_greater).
+- If A and B are equal, the result of subtraction is zero (A_equal).
+
+Output Encoding: The outputs (A_greater, A_equal, A_less) are mutually exclusive, ensuring only one of the three outputs is high (1) at any given time.
+
+Give me the complete code.
+Compare unsigned inputs. Exactly one output must be high, with no unknown outputs.
+
+Use the following module interface:
+module comparator_4bit(
+    input [3:0] A,   
+    input [3:0] B,   
+    output A_greater, 
+    output A_equal,   
+    output A_less     
+);
+Return only the complete Verilog module, including the header and endmodule.

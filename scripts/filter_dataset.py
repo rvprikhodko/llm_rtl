@@ -5,7 +5,7 @@ is always represented by a record that passed every other check.
 
 Usage:
   python scripts/filter_dataset.py dataset/Resyn27k.json --out dataset/filtered \
-      --rtllm vai-experiments-rtllm/datasets/trusted/rtllm-882030d9e61b7787/cases [--iverilog]
+      --rtllm benchmarks/rtllm/cases [--iverilog]
 
 Outputs in --out:
   train.jsonl, val.jsonl   kept records: {"id", "Instruction", "Response"}; id is the source line index

@@ -1,0 +1,10 @@
+{
+  "case_id": "RTLLM-GEN-044",
+  "contract_version": "vai-explicit-contract-v1",
+  "parent_corpus_id": "b3d34dd4f9cd5ce3316e330d21b31dd047acee9f5520cf49c2962084789b3911",
+  "normative_prompt_sha256": "590522790669c5d6e05094063e0ebdc5bf49fd84a678c8a447833d165daacd0c",
+  "original_prompt_sha256": "471a0129ddd9d77007e988c8fb9bff0f888cf5171d22779c4a61cabc865f09e3",
+  "original_is_provenance_only": true,
+  "evaluation_vectors_hidden": true,
+  "model_requests": 0
+}
