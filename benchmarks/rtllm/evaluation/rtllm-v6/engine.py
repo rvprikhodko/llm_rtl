@@ -53,6 +53,23 @@ def binding(compiled, top, target):
                for sid, kind, module, parent in nodes)
 
 
+def compile_ok(comp, binary):
+    """Icarus can return status 0 for 256 elaboration errors on Linux."""
+    if comp['timed_out'] or comp['exit_code'] != 0:
+        return False
+    diagnostic = re.search(
+        r'(?im)^(?:.*?:\s*)?error:|^\s*[1-9]\d* error\(s\) during elaboration\.',
+        comp['stderr'])
+    if diagnostic:
+        comp['failure_reason'] = 'compiler_errors_with_zero_exit'
+        return False
+    if not binary.is_file() or binary.stat().st_size == 0:
+        # Without evidence of invalid RTL, do not count a tool failure against a model.
+        raise RuntimeError(f'iverilog returned success without a usable {binary.name}: '
+                           f'{comp["stderr"][:512]}')
+    return True
+
+
 def main():
     work, out = Path('/workspace'), Path('/out')
     case = json.loads(Path('/control/case.json').read_text())
@@ -105,7 +122,8 @@ def main():
         options = [item for key, value in (config or {}).items() for item in ('-P', f'{top}.{key}={value}')]
         comp = execute(['iverilog', '-g2012', '-s', top, *options, '-o', str(binary), str(test), str(source)], 10)
         run = {'configuration': config, 'compile': comp, 'simulation': None, 'target_binding': False, 'pass': False}
-        if comp['exit_code'] == 0 and not comp['timed_out']:
+        run['compiled'] = compile_ok(comp, binary)
+        if run['compiled']:
             run['target_binding'] = binding(binary.read_text(errors='replace'), top, case['target_module'])
             sim = execute(['vvp', '-n', str(binary)], 45 if case['title'] == 'radix2_div' else 15)
             run['simulation'] = sim
@@ -114,7 +132,7 @@ def main():
                            and not re.search(r'(?im)^\s*(?:ERROR|FATAL):', sim['stdout'] + '\n' + sim['stderr']))
         result['runs'].append(run)
     result['checks'].update(
-        compile={'status': 'pass' if all(x['compile']['exit_code'] == 0 and not x['compile']['timed_out'] for x in result['runs']) else 'fail'},
+        compile={'status': 'pass' if all(x['compiled'] for x in result['runs']) else 'fail'},
         target_binding={'status': 'pass' if all(x['target_binding'] for x in result['runs']) else 'fail'},
         functional={'status': 'pass' if all(x['pass'] for x in result['runs']) else 'fail'})
     result['verdict'] = 'pass' if all(x['status'] == 'pass' for x in result['checks'].values()) else 'fail'

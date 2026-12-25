@@ -13,7 +13,7 @@ from pathlib import Path
 from rtllm_pilot import CASES, CORPUS, FULL, IMPORT, ROOT, arguments, digest, read, task, write
 
 ASSETS = ROOT / "evaluation/rtllm-v6"
-PROFILE = "local-functional-v2"
+PROFILE = "local-functional-v3"
 
 
 def matches(data, sha):
@@ -25,7 +25,7 @@ def verify_assets():
     lock_path = ASSETS / "manifest.json"
     pointer = CORPUS
     for path, sha in (
-        (lock_path, "f1e8b7708578c595c29c526cc4581522c397d9ce5842b992cf5db8fd83529526"),
+        (lock_path, "20230e270e586952e985eb2b27166572c3d5545edbf1f82889b34106991d967a"),
         (pointer, "7cbad1641fd5de887b6d89304be03627400486d0168d7e659cdb8903a7260276"),
     ):
         if not matches(path.read_bytes(), sha):

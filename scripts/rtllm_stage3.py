@@ -21,6 +21,11 @@ DEFAULT_OUT = Path("runs/rtllm-stage3")
 ENGINE = "llm-rtl-train:latest"
 TEMPLATE = "### Instruction:\n{instruction}\n\n### Response:\n"
 METRICS = ("compilation_rate", "pass@1", "pass@5", "pass@10")
+PREVIOUS_PROFILE = "local-functional-v2"
+V2_SOURCES = {
+    "rtllm_stage3.py": "e10672121092b01e9476b995e05889cae0b0cbd4a9781d3e5c9d308e940c16f5",
+    "evaluate_rtl.py": "40e3df3bbc3d5bcd7c8b70efeaaf78174e54569f94d31914261faf2fcdf3fa06",
+}
 
 
 def sha(path):
@@ -97,7 +102,7 @@ def candidates():
 
 
 def plan(args):
-    verify_assets()
+    lock = verify_assets()
     jobs, errors = {}, []
     for name in ORDER:
         root = args.pythia_dir if name == MODELS[0] else args.runs_dir
@@ -142,6 +147,7 @@ def plan(args):
     for control in ("006", "007", "040"):
         f = Path("tests/rtllm_controls") / (control + ".v")
         sources[f.name] = digest(f.read_bytes().replace(b"\r\n", b"\n"))
+    sources["engine.py"] = lock["files"]["evaluation/rtllm-v6/engine.py"]
     return dict(jobs=jobs, image=image, inputs=inputs, modes=modes, sources=sources,
                 profile=PROFILE, samples=SAMPLES, snapshot=read(CORPUS)["snapshot"])
 
@@ -166,16 +172,32 @@ def evaluation(folder):
     return [sys.executable, "-B", "-u", "scripts/evaluate_rtl.py", "--stage2", "--out", str(folder)]
 
 
+def compatible_v2(old, current):
+    """Only allow the known evaluator upgrade. Never relax generation checks."""
+    sources = dict(current["sources"])
+    sources.pop("engine.py")
+    sources.update(V2_SOURCES)
+    return old == dict(current, profile=PREVIOUS_PROFILE, sources=sources)
+
+
 def check(args):
     manifest = plan(args)
     out = args.out
     path = out / "manifest.json"
-    if path.exists() and read(path) != manifest:
+    previous = read(path) if path.exists() else None
+    upgrade = previous is not None and compatible_v2(previous, manifest)
+    if path.exists() and previous != manifest and not upgrade:
         raise ValueError(f"{path}: inputs changed. Use a fresh --out")
     if not path.exists() and any((out / f"s{s}").exists() for s in SEEDS):
         raise ValueError("Existing seed directories without a series manifest")
     logs = out / "logs"
-    if not path.exists():
+    if not path.exists() or upgrade:
+        if upgrade:
+            print("Reusing v2 generations. Rechecking all grades under", PROFILE, flush=True)
+            backup = out / "manifest-v2.json"
+            if backup.exists() and read(backup) != previous:
+                raise ValueError(f"Different legacy manifest: {backup}")
+            write(backup, previous)
         print("Checking controls and GPU. See", logs, flush=True)
         execute(evaluation(out) + ["--controls"], logs / "controls.log")
         execute(generation(args, 0, ORDER) + ["--preflight"], logs / "gpu.log")
@@ -226,16 +248,17 @@ def table(path, rows):
 
 def report(out, manifest):
     """Recompute every score from saved simulation results without Docker or model files."""
-    if manifest["profile"] != PROFILE or manifest["samples"] != SAMPLES:
+    profile = manifest["profile"]
+    if profile not in (PREVIOUS_PROFILE, PROFILE) or manifest["samples"] != SAMPLES:
         raise ValueError("Unexpected evaluation profile or sample count")
     rows, details = [], []
     for model in ORDER:
         for seed in SEEDS:
             run = out / f"s{seed}"
-            folder = run / PROFILE / model
+            folder = run / profile / model
             summary = read(folder / "summary.json")
             job = manifest["jobs"][f"s{seed}/{model}"]
-            if (summary["profile"] != PROFILE or summary["image"] != manifest["image"] or summary["samples"] != SAMPLES or
+            if (summary["profile"] != profile or summary["image"] != manifest["image"] or summary["samples"] != SAMPLES or
                     any(summary["series"][k] != job[k] for k in
                         ("seed", "step", "revision", "adapter_sha256", "config_sha256", "model"))):
                 raise ValueError(f"Incorrect series: {folder}")
@@ -293,11 +316,14 @@ def report(out, manifest):
 def export(out):
     dest = out.parent / (out.name + ".zip")
     tmp = dest.with_suffix(".zip.tmp")
-    roots = {"logs", PROFILE, *(f"s{s}" for s in SEEDS)}
+    profile = read(out / "manifest.json")["profile"]
+    roots = {"logs", profile, *(f"s{s}" for s in SEEDS)}
     files = {"manifest.json", "rwkv_revalidation.json", "comparison.csv", "seeds.csv", "cases.csv"}
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
         for path in sorted(out.rglob("*")):
             rel = path.relative_to(out)
+            if len(rel.parts) > 1 and rel.parts[1].startswith("local-functional-") and rel.parts[1] != profile:
+                continue
             if (rel.as_posix() in files or rel.parts[0] in roots) and path.is_file() and path.suffix in (".json", ".csv", ".log"):
                 z.write(path, (Path(out.name) / path.relative_to(out)).as_posix())
     with zipfile.ZipFile(tmp) as z:
@@ -308,12 +334,15 @@ def export(out):
 
 
 def status(out):
+    path = out / "manifest.json"
+    profile = read(path)["profile"] if path.exists() else PROFILE
+    print("Evaluation profile:", profile)
     total = graded = 0
     for seed in SEEDS:
         for model in ORDER:
             base = out / f"s{seed}"
             n = sum(len(read(f)["outputs"]) for f in (base / model).glob("RTLLM-GEN-*.json"))
-            g = sum(1 for _ in (base / PROFILE / model).glob("RTLLM-GEN-*/*.json"))
+            g = sum(1 for _ in (base / profile / model).glob("RTLLM-GEN-*/*.json"))
             total += n
             graded += g
             if n or g:

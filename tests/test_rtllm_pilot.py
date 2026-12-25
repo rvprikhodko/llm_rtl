@@ -1,15 +1,57 @@
 import sys
+import os
+import runpy
+import subprocess
 import unittest
 from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import rtllm_stage3 as stage
-from evaluate_rtl import extract, extract_case, matches, pass_at_k, suite
+from evaluate_rtl import ASSETS, extract, extract_case, matches, pass_at_k, simulate, suite
 from rtllm_pilot import CASES, FULL, digest, task
 
 
 class PilotTest(unittest.TestCase):
+    def test_compiler_status_wraparound(self):
+        compile_ok = runpy.run_path(str(ASSETS / "engine.py"))["compile_ok"]
+        missing = ASSETS / "missing-test-binary.vvp"
+        comp = dict(exit_code=0, timed_out=False, stderr="256 error(s) during elaboration.\n")
+        self.assertFalse(compile_ok(comp, missing))
+        self.assertEqual(comp["failure_reason"], "compiler_errors_with_zero_exit")
+        file = ASSETS / "engine.py"  # nonempty output stand-in
+        self.assertFalse(compile_ok(dict(comp, stderr="dut.v:4: error: invalid l-value"), file))
+        self.assertTrue(compile_ok(dict(comp, stderr="dut.v:4: warning: width mismatch"), file))
+        self.assertFalse(compile_ok(dict(comp, stderr="", exit_code=1), file))
+        self.assertFalse(compile_ok(dict(comp, timed_out=True, exit_code=None), missing))
+        with self.assertRaises(RuntimeError):
+            compile_ok(dict(comp, stderr=""), missing)
+
+    @unittest.skipUnless(os.getenv("RTLLM_DOCKER_TESTS") == "1", "Requires local Docker image")
+    def test_050_invalid_rtl(self):
+        image = subprocess.check_output(
+            ["docker", "image", "inspect", stage.ENGINE, "--format", "{{.Id}}"], text=True).strip()
+        case, tests = suite(50)
+        for body in ("always @(posedge clk) freq <= 0;",
+                     "always @(posedge clk) wave_out <= 0; assign wave_out = clk;"):
+            code = "module square_wave(input clk, input [7:0] freq, output reg wave_out); " + body + " endmodule"
+            grade = simulate(image, case, tests, code)
+            self.assertFalse(grade["compiled"])
+            self.assertFalse(grade["passed"])
+            for test in grade["tests"].values():
+                self.assertEqual(test["checks"]["compile"]["status"], "fail")
+                self.assertIsNone(test["runs"][0]["simulation"])
+
+    def test_v2_upgrade_requires_identical_inputs(self):
+        old = dict(profile="local-functional-v2", image="image", jobs={"s0": "weights"},
+                   sources=dict(stage.V2_SOURCES, generator="same"))
+        new = dict(old, profile=stage.PROFILE, sources={"engine.py": "new", "generator": "same",
+                   "rtllm_stage3.py": "new", "evaluate_rtl.py": "new"})
+        self.assertTrue(stage.compatible_v2(old, new))
+        self.assertFalse(stage.compatible_v2(old, dict(new, image="other")))
+        self.assertFalse(stage.compatible_v2(old, dict(new, jobs={})))
+        self.assertFalse(stage.compatible_v2(old, dict(new, sources=dict(new["sources"], generator="other"))))
+
     def test_metric(self):
         self.assertAlmostEqual(pass_at_k(5, 2, 1), 0.4)
         self.assertAlmostEqual(pass_at_k(5, 2, 2), 0.7)

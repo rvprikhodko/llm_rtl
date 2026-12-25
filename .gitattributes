@@ -11,5 +11,7 @@
 compose.yaml text eol=lf
 # Preserve upstream benchmark files exactly as imported. Prompts are editable UTF-8.
 benchmarks/rtllm/** -text
+benchmarks/rtllm/evaluation/rtllm-v6/engine.py whitespace=cr-at-eol
+benchmarks/rtllm/evaluation/rtllm-v6/manifest.json whitespace=cr-at-eol
 benchmarks/rtllm/cases/*/prompt.md text eol=lf
 benchmarks/rtllm/README.md text eol=lf

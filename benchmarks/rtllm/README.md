@@ -1,6 +1,6 @@
 # RTLLM для оценки генерации Verilog
 
-В комплект входят 50 задач RTLLM из адаптации [VAI](https://hub.mos.ru/nltoverilog/vai-experiments-rtllm), снимок `rtllm-882030d9e61b7787`. Локальный профиль `local-functional-v2` проверяет компиляцию и поведение в симуляции. Это отдельная методика оценки. См. [журнал изменений](../../docs/rtllm_corrections.md), [происхождение](NOTICE.md) и [лицензию RTLLM](LICENSE).
+В комплект входят 50 задач RTLLM из адаптации [VAI](https://hub.mos.ru/nltoverilog/vai-experiments-rtllm), снимок `rtllm-882030d9e61b7787`. Локальный профиль `local-functional-v3` проверяет компиляцию и поведение в симуляции. Это отдельная методика оценки. См. [журнал изменений](../../docs/rtllm_corrections.md), [происхождение](NOTICE.md) и [лицензию RTLLM](LICENSE).
 
 ## Как изменить задание
 
