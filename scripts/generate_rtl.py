@@ -1,4 +1,4 @@
-"""Generate sampled completions from a fixed, saved LoRA checkpoint."""
+"""Generate sampled completions from a pinned base model or a saved LoRA checkpoint."""
 import argparse
 import gc
 import time
@@ -6,35 +6,32 @@ import traceback
 from pathlib import Path
 
 import torch
-from peft import PeftModel, get_peft_model_state_dict
-from safetensors.torch import load_file
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from rtllm_pilot import FULL, arguments, digest, read, task, write
+from rtllm_pilot import FULL, arguments, base_config, base_identity, decoding, digest, read, task, write
 
 
 def generate(args, name):
-    root = args.pythia_dir if name.startswith("pythia") else args.runs_dir
-    run = root / "main" / name / f"s{args.seed}"
-    manifest = read(run / "run_manifest.json")
-    cfg = manifest["config"]
-    step = args.step or manifest["total_steps"]
-    adapter = run / "checkpoints" / f"step{step:06}"
-    params = dict(do_sample=True, temperature=0.8, top_p=0.95, top_k=0,
-                  max_new_tokens=args.max_new_tokens, use_cache=True, num_beams=1,
-                  repetition_penalty=1.0, num_return_sequences=min(5, args.samples))
-    kwargs = dict(cfg.get("model_kwargs", {}))
+    adapter = None
+    if args.base:
+        cfg = base_config(name)
+        rwkv_model = name.startswith("rwkv-")
+        meta = base_identity(cfg, args.seed)
+    else:
+        root = args.pythia_dir if name.startswith("pythia") else args.runs_dir
+        run = root / "main" / name / f"s{args.seed}"
+        manifest = read(run / "run_manifest.json")
+        cfg = manifest["config"]
+        step = args.step or manifest["total_steps"]
+        adapter = run / "checkpoints" / f"step{step:06}"
+        rwkv_model = manifest["model_type"] == "rwkv"
+        meta = dict(model=cfg["model"], revision=cfg["revision"], seed=args.seed, step=step,
+                    adapter_sha256=digest((adapter / "adapter_model.safetensors").read_bytes()),
+                    config_sha256=digest((adapter / "adapter_config.json").read_bytes()))
+    meta.update(decoding(cfg, rwkv_model, args.samples, args.max_new_tokens))
+    params, kwargs = meta["generation"], meta["model_kwargs"]
     if args.preflight and not (torch.cuda.is_available() and torch.cuda.is_bf16_supported()):
         raise RuntimeError("CUDA with BF16 required")
-    if manifest["model_type"] == "rwkv":
-        kwargs["rescale_every"] = 0
-        # Transformers 5.27 broadcasts [B,C] against [B,1,C] into [B,B,C]
-        # for cached one-token RWKV updates. Never mix independent samples.
-        params["num_return_sequences"] = 1
-    meta = dict(model=cfg["model"], revision=cfg["revision"], seed=args.seed, step=step,
-                adapter_sha256=digest((adapter / "adapter_model.safetensors").read_bytes()),
-                config_sha256=digest((adapter / "adapter_config.json").read_bytes()),
-                generation=params, samples=args.samples, model_kwargs=kwargs, add_bos=cfg.get("add_bos", False))
     jobs = []
     for number in args.cases:
         case, instruction = task(number)
@@ -53,21 +50,29 @@ def generate(args, name):
     if not jobs:
         return
     print(f"Loading {name}: {len(jobs)} tasks", flush=True)
-    if manifest["model_type"] == "rwkv":
+    if rwkv_model:
         import transformers.models.rwkv.modeling_rwkv as rwkv
         from rwkv_cuda import load_rwkv_cuda
         rwkv.rwkv_cuda_kernel = load_rwkv_cuda(kwargs["context_length"])
     tok = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg["revision"])
     base = AutoModelForCausalLM.from_pretrained(cfg["model"], revision=cfg["revision"],
                                                dtype=torch.bfloat16, **kwargs)
-    model = PeftModel.from_pretrained(base, str(adapter)).to("cuda").eval()
-    actual = get_peft_model_state_dict(model)
-    weights = load_file(str(adapter / "adapter_model.safetensors"))
-    if set(actual) != set(weights) or any(
-            not torch.equal(actual[k].cpu(), v.to(actual[k].dtype)) for k, v in weights.items()):
-        raise RuntimeError(f"Adapter tensors did not load exactly: {adapter}")
-    del actual, weights
-    if manifest["model_type"] == "rwkv" and base.config.rescale_every != 0:
+    if adapter is None:
+        if getattr(base, "peft_config", None) or any("lora_" in k for k, _ in base.named_parameters()):
+            raise RuntimeError(f"Unexpected adapter in base model {name}")
+        model = base.to("cuda").eval()
+        print(f"Base model without LoRA: {name} @ {cfg['revision']}", flush=True)
+    else:
+        from peft import PeftModel, get_peft_model_state_dict
+        from safetensors.torch import load_file
+        model = PeftModel.from_pretrained(base, str(adapter)).to("cuda").eval()
+        actual = get_peft_model_state_dict(model)
+        weights = load_file(str(adapter / "adapter_model.safetensors"))
+        if set(actual) != set(weights) or any(
+                not torch.equal(actual[k].cpu(), v.to(actual[k].dtype)) for k, v in weights.items()):
+            raise RuntimeError(f"Adapter tensors did not load exactly: {adapter}")
+        del actual, weights
+    if rwkv_model and base.config.rescale_every != 0:
         raise RuntimeError("RWKV rescaling must be disabled")
     if args.preflight:
         lengths = [len(tok(cfg["prompt_template"].format(instruction=task(i)[1]),
@@ -146,7 +151,9 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--sampling-seed", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
-    parser.add_argument("--step", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--step", type=int)
+    mode.add_argument("--base", action="store_true", help="Load only pretrained weights without LoRA")
     args = arguments(parser)
     if args.sampling_seed is None:
         args.sampling_seed = 73000 if args.stage2 else 42000

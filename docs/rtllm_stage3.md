@@ -2,6 +2,32 @@
 
 Откройте PowerShell в корне того же проекта, где Вы обучали модели. Потребуются Python 3.10+ на Windows (достаточно стандартной библиотеки), Docker Desktop с GPU и прежний образ llm-rtl-train:latest. Python на хосте управляет Docker. Запускайте сразу этап 3. Внутренний флаг --stage2 задаёт размер набора и число ответов, старые результаты не используются.
 
+## Базовые модели без LoRA
+
+Для серии Base используйте прежний образ Docker, том hf-cache с исходными весами и токенизаторами и ту же копию проекта на стенде. Параметры моделей читаются из `configs/train/*.json`. Каталоги обучения и LoRA для запуска не нужны. Сохраните прежнюю серию `runs/rtllm-stage3` для сравнения.
+
+В PowerShell из корня проекта после обновления через Git выполните
+
+```powershell
+python -B -u scripts/rtllm_stage3.py run --base
+```
+
+Для фонового запуска вместо предыдущей команды выполните одну строку
+
+```powershell
+Start-Process -FilePath (Get-Command python.exe).Source -WindowStyle Hidden -WorkingDirectory (Get-Location).Path -ArgumentList "-B -u scripts/rtllm_stage3.py run --base" -RedirectStandardOutput .\runs\base.stdout.log -RedirectStandardError .\runs\base.stderr.log -PassThru
+```
+
+При первом запуске run проверит контрольные примеры и GPU. В `runs/rtllm-base/logs/gpu.log` для каждой архитектуры появятся строки `Base model without LoRA` и `Preflight OK`. После прерывания повторите ту же команду, убедившись, что прежний процесс завершился. Для мониторинга используйте
+
+```powershell
+python -B scripts/rtllm_stage3.py status --base
+```
+
+Скопируйте итоговый архив `runs/rtllm-base.zip` на ПК и распакуйте в `runs`. Для пересчёта таблиц выполните `python -B scripts/rtllm_stage3.py report --base`. Параметр `--base` также работает с командами check и export.
+
+Для каждой модели один и тот же набор исходных весов используется при пяти сидах генерации. Сравнивайте Base и LoRA по модели, номеру сида и идентификатору задачи. Пять повторов Base характеризуют вариативность генерации. В серии LoRA менялись также веса адаптера. Поля шага обучения и хеша адаптера в Base равны null, столбец lr в seeds.csv пуст. В остальном действует методика раздела 5, включая точную последовательность сидов, профиль тестов и размеры групп. Всего будет получено 20 000 ответов.
+
 ## 1. Обновление проекта
 
 В существующей копии проекта на стенде выполните

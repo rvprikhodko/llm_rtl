@@ -5,6 +5,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import rtllm_stage3 as stage
@@ -13,6 +14,32 @@ from rtllm_pilot import CASES, FULL, digest, task
 
 
 class PilotTest(unittest.TestCase):
+    def test_base_plan_and_seeds(self):
+        args = SimpleNamespace(base=True, out=stage.BASE_OUT)
+        with patch.object(stage, "lora_jobs", side_effect=AssertionError), patch.object(
+                stage.subprocess, "check_output", return_value="img"):
+            manifest = stage.plan(args)
+        self.assertNotEqual(stage.BASE_OUT, stage.DEFAULT_OUT)
+        self.assertEqual(manifest["mode"], "base")
+        self.assertEqual(len(manifest["jobs"]), 20)
+        for seed in range(5):
+            cmd = stage.generation(args, seed, stage.ORDER)
+            self.assertIn("--base", cmd)
+            self.assertNotIn("--runs-dir", cmd)
+            self.assertEqual(cmd[cmd.index("--sampling-seed")+1], str(173000+seed*10000))
+            for name in stage.ORDER:
+                job = manifest["jobs"][f"s{seed}/{name}"]
+                self.assertIsNone(job["adapter_sha256"])
+                self.assertIsNone(job["step"])
+                self.assertEqual(job["samples"], 20)
+                self.assertEqual(job["add_bos"], name.startswith("zamba2"))
+                self.assertEqual(job["generation"], dict(
+                    do_sample=True, temperature=0.8, top_p=0.95, top_k=0, max_new_tokens=1024,
+                    use_cache=True, num_beams=1, repetition_penalty=1.0,
+                    num_return_sequences=1 if name.startswith("rwkv") else 5))
+                if name.startswith("rwkv"):
+                    self.assertEqual(job["model_kwargs"], dict(context_length=2048, rescale_every=0))
+
     def test_compiler_status_wraparound(self):
         compile_ok = runpy.run_path(str(ASSETS / "engine.py"))["compile_ok"]
         missing = ASSETS / "missing-test-binary.vvp"
@@ -101,7 +128,15 @@ class PilotTest(unittest.TestCase):
                          [3,5,6,7,17,18,19,20,21,22,28,30,36,37,40,42,43,44])
 
     def test_offline_report(self):
+        self.check_report(False)
+
+    def test_base_report(self):
+        self.check_report(True)
+
+    def check_report(self, base_mode):
         manifest = dict(image="img", profile=stage.PROFILE, samples=20, jobs={}, modes={})
+        if base_mode:
+            manifest.update(mode="base", jobs=stage.base_jobs())
         records = {}
         root = Path("trial")
         code = "module x; endmodule\n"
@@ -112,10 +147,15 @@ class PilotTest(unittest.TestCase):
             for name in stage.ORDER:
                 job = dict(seed=seed, step=1335, revision="v", adapter_sha256=str(seed),
                            config_sha256="cfg", model=name, lr=0.001)
-                manifest["jobs"][f"s{seed}/{name}"] = job
+                if base_mode:
+                    job = dict(manifest["jobs"][f"s{seed}/{name}"], seed_stride=100)
+                    del job["lr"]
+                else:
+                    manifest["jobs"][f"s{seed}/{name}"] = job
                 base = root / f"s{seed}"
                 folder = base / stage.PROFILE / name
-                records[folder / "summary.json"] = dict(series=job, samples=20, profile=stage.PROFILE,
+                records[folder / "summary.json"] = dict(series=dict(job, seed_base=173000+10000*seed),
+                    samples=20, profile=stage.PROFILE,
                     image="img", metrics={k: 1 for k in stage.METRICS})
                 for n in FULL:
                     cid = f"RTLLM-GEN-{n:03}"
